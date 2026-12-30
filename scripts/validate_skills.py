@@ -173,6 +173,10 @@ def main() -> int:
         return 1
 
     for sdir in skill_dirs:
+        if not sdir.name.startswith("mp-"):
+            all_errors.append(
+                f"skills/{sdir.name}: skill folder must start with 'mp-' prefix for cross-client discovery"
+            )
         skill_md = sdir / "SKILL.md"
         if not skill_md.exists():
             all_errors.append(f"skills/{sdir.name}: missing SKILL.md")

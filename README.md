@@ -20,10 +20,10 @@
 
 <p align="center">
   <a href="#how-to-install-on-each-ai-platform">Install Guide</a> ·
+  <a href="#how-to-call-each-skill-mp--prefix">How to Call Skills</a> ·
   <a href="#the-24-skill-catalog">24-Skill Catalog</a> ·
   <a href="#bundled-python-3-tools">Python Tools</a> ·
-  <a href="#multi-platform-architecture">Platform Setup</a> ·
-  <a href="#example-prompts">Example Prompts</a>
+  <a href="#multi-platform-architecture">Platform Setup</a>
 </p>
 
 <p align="center">
@@ -67,7 +67,7 @@ MarketPilot follows the open **Agent Skills (`SKILL.md`)** standard and ships na
 1. Generate uploadable archives with `python3 scripts/package_zips.py` (outputs to `dist/zips/<skill-name>.zip`).
 2. In Claude, open **Settings → Capabilities** and make sure **Code execution and file creation** / **Skills** are enabled.
 3. Go to **Settings → Customize → Skills** (or **Plugins / Skills**).
-4. Click **Add / Upload skill** and upload any `.zip` from `dist/zips/` (for example, `dist/zips/google-business-profile.zip` or `dist/zips/ecommerce-pdp-optimizer.zip`).
+4. Click **Add / Upload skill** and upload any `.zip` from `dist/zips/` (for example, `dist/zips/mp-google-business-profile.zip` or `dist/zips/mp-ecommerce-pdp-optimizer.zip`).
 5. Toggle the skill **On**. Claude will now load it automatically whenever your prompt matches.
 
 #### B. Claude Code (CLI)
@@ -77,7 +77,7 @@ npx skills add anishpatelyaadada/market-pilot
 ```
 Or install a single skill:
 ```bash
-npx skills add anishpatelyaadada/market-pilot --skill google-business-profile
+npx skills add anishpatelyaadada/market-pilot --skill mp-google-business-profile
 ```
 Or clone and install into `~/.claude/skills/` by business focus:
 ```bash
@@ -151,10 +151,65 @@ python3 scripts/install_local.py --target all
 ### 5. Verify Your Installation
 
 After installing on any platform, start a new chat and test with a quick prompt:
-> *"Using `brand-voice-dna`, interview me in 5 questions to build a 1-page brand voice profile for my [local business / online store]."*
+> *"Using `mp-brand-voice-dna`, interview me in 5 questions to build a 1-page brand voice profile for my [local business / online store]."*
 
 Or test a Python-powered skill directly:
-> *"Use `ecommerce-local-profit-math` to check if a 15% discount on our $85 AOV / $24 COGS / $8 shipping product is profitable."*
+> *"Use `mp-ecommerce-local-profit-math` to check if a 15% discount on our $85 AOV / $24 COGS / $8 shipping product is profitable."*
+
+---
+
+## How to Call Each Skill (`mp-` Prefix)
+
+Every skill in this repository uses the **`mp-` prefix** (`mp-google-business-profile`, `mp-ecommerce-pdp-optimizer`, `mp-cart-checkout-recovery`, etc.).
+
+**Why `mp-`?** When you type **`/mp-`** or **`mp-`** in your AI assistant's prompt box or slash-command menu, **all 24 MarketPilot skills instantly filter together in one list**—making them easy to find and preventing name clashes with other installed skill packs.
+
+### Calling Syntax by Platform
+
+| AI Platform | Direct Skill Call | Natural Language / Auto-Trigger |
+| :--- | :--- | :--- |
+| **Claude Code (CLI)** | `/mp-google-business-profile` *(type `/mp-` for autocomplete)* | `"Optimize my Google Business Profile for my Austin bakery"` |
+| **Claude.ai / Desktop** | `"Use mp-google-business-profile to ..."` | Describe your marketing task—Claude auto-loads the matching `mp-*` skill |
+| **ChatGPT Web / Desktop** | `"Use mp-ecommerce-pdp-optimizer to ..."` | Describe your task—ChatGPT triggers the matching `mp-*` skill from its description |
+| **OpenAI Codex (CLI)** | `$mp-ecommerce-pdp-optimizer` or `/mp-ecommerce-pdp-optimizer` | `"Rewrite my Shopify product page with Product JSON-LD"` |
+| **Gemini CLI / Antigravity** | `/mp-geo-ai-shopping-visibility` *(type `/mp-` for autocomplete)* | `"Generate an llms.txt file for my online coffee store"` |
+| **Gemini Web / App** | `"Use mp-short-form-reels-tiktok to ..."` | Describe your task—Gemini loads the matching `mp-*` skill |
+| **Cursor** | `/mp-storefront-landing-cro` | `"Audit our mobile homepage copy for CRO leaks"` |
+
+### Chaining Multiple Skills in One Prompt
+You can combine 2–3 `mp-` skills in a single request for an end-to-end campaign:
+> *"First run `mp-brand-voice-dna` on our shop notes, then use `mp-google-business-profile` for 4 weekly posts, and run `mp-ad-policy-ftc-compliance` before finalizing."*
+
+### Complete 24-Skill Quick-Call Cheat Sheet
+
+| Slash / Skill Call | Ready-to-Paste Example Prompt |
+| :--- | :--- |
+| `/mp-brand-voice-dna` | *"Use `mp-brand-voice-dna` to interview me in 5 questions and build our 1-page brand voice guide."* |
+| `/mp-customer-review-voc-miner` | *"Use `mp-customer-review-voc-miner` on these 30 Google/Shopify reviews to pull top hooks and objections."* |
+| `/mp-competitor-store-audit` | *"Use `mp-competitor-store-audit` to compare our store against these 2 rival stores and find 3 positioning gaps."* |
+| `/mp-google-business-profile` | *"Use `mp-google-business-profile` to write our 750-char GBP description, services, Q&As, and 4 weekly posts."* |
+| `/mp-review-reputation-manager` | *"Use `mp-review-reputation-manager` to draft calm replies to these 1-star and 5-star reviews plus a post-visit SMS ask."* |
+| `/mp-local-seo-pages-schema` | *"Use `mp-local-seo-pages-schema` to write our Austin emergency plumbing page and generate LocalBusiness JSON-LD."* |
+| `/mp-local-promo-event-campaigns` | *"Use `mp-local-promo-event-campaigns` to plan a slow-Tuesday neighborhood promo with flyer, GBP, and Nextdoor copy."* |
+| `/mp-appointment-booking-followups` | *"Use `mp-appointment-booking-followups` to write our missed-call text-back, 5-touch quote follow-up, and reminders."* |
+| `/mp-hyperlocal-paid-ads` | *"Use `mp-hyperlocal-paid-ads` to write Meta + Google RSA local ads within 10 miles of Plano and lint every char limit."* |
+| `/mp-ecommerce-pdp-optimizer` | *"Use `mp-ecommerce-pdp-optimizer` to rewrite this Shopify PDP and generate Product + Offer + FAQ JSON-LD."* |
+| `/mp-amazon-marketplace-listing` | *"Use `mp-amazon-marketplace-listing` to write our Amazon title, 5 bullets, A+ outline, and 249-byte backend terms."* |
+| `/mp-geo-ai-shopping-visibility` | *"Use `mp-geo-ai-shopping-visibility` to build our `llms.txt` file and 6 citation-ready FAQ blocks for AI search."* |
+| `/mp-cart-checkout-recovery` | *"Use `mp-cart-checkout-recovery` to build a 4-touch abandoned checkout email + SMS flow without discounting Email 1."* |
+| `/mp-post-purchase-retention-flows` | *"Use `mp-post-purchase-retention-flows` to write our post-purchase welcome, care guide, review ask, and win-back flow."* |
+| `/mp-bundle-offer-pricing-architect` | *"Use `mp-bundle-offer-pricing-architect` to design 3 AOV-boosting product bundles and a free-shipping threshold."* |
+| `/mp-short-form-reels-tiktok` | *"Use `mp-short-form-reels-tiktok` to script 3 before/after Reels/TikTok videos with 3 testable 0–3s hooks each."* |
+| `/mp-ugc-creator-briefs` | *"Use `mp-ugc-creator-briefs` to create a creator outreach DM, 8-clip shot list, 3-hook script, and usage-rights checklist."* |
+| `/mp-content-repurposing-engine` | *"Use `mp-content-repurposing-engine` to turn this customer story into 8 assets (Reels, Carousel, Email, GBP, SMS, X)."* |
+| `/mp-whatsapp-sms-commerce` | *"Use `mp-whatsapp-sms-commerce` to write a TCPA-compliant VIP early-access drop and back-in-stock WhatsApp/SMS flow."* |
+| `/mp-social-calendar-campaign-kit` | *"Use `mp-social-calendar-campaign-kit` to export a 30-day May content calendar as CSV for our local coffee shop."* |
+| `/mp-storefront-landing-cro` | *"Use `mp-storefront-landing-cro` to audit our mobile homepage copy, score all 7 CRO areas, and rewrite the hero."* |
+| `/mp-email-deliverability-copy-qa` | *"Use `mp-email-deliverability-copy-qa` to write our spring promo email and run the Python spam-trigger audit."* |
+| `/mp-ad-policy-ftc-compliance` | *"Use `mp-ad-policy-ftc-compliance` to audit these 5 Meta skincare ads and influencer scripts for policy/FTC risks."* |
+| `/mp-ecommerce-local-profit-math` | *"Use `mp-ecommerce-local-profit-math` to compute break-even ROAS at 15% off, A/B test significance, and clean UTM links."* |
+
+*(Not sure which skill to pick? Call `/market-pilot` or ask `"Use market-pilot to pick the best workflow for ..."` and the root router will select the right `mp-*` skill automatically.)*
 
 ---
 
@@ -163,46 +218,46 @@ Or test a Python-powered skill directly:
 ### 1. Foundation & Brand Intelligence (3 Skills)
 | Skill | Focus | What It Delivers |
 | :--- | :--- | :--- |
-| [`brand-voice-dna`](./skills/brand-voice-dna/SKILL.md) | Both | 1-page brand voice guide, ICP avatar, proof bank, anti-cliché rules |
-| [`customer-review-voc-miner`](./skills/customer-review-voc-miner/SKILL.md) | Both | Mines raw Google/Yelp/Shopify/Amazon reviews into verbatim hooks & FAQs |
-| [`competitor-store-audit`](./skills/competitor-store-audit/SKILL.md) | Both | Side-by-side local or rival store teardown + 30-day counter-attack plan |
+| [`mp-brand-voice-dna`](./skills/mp-brand-voice-dna/SKILL.md) | Both | 1-page brand voice guide, ICP avatar, proof bank, anti-cliché rules |
+| [`mp-customer-review-voc-miner`](./skills/mp-customer-review-voc-miner/SKILL.md) | Both | Mines raw Google/Yelp/Shopify/Amazon reviews into verbatim hooks & FAQs |
+| [`mp-competitor-store-audit`](./skills/mp-competitor-store-audit/SKILL.md) | Both | Side-by-side local or rival store teardown + 30-day counter-attack plan |
 
 ### 2. Local Business & Map-Pack Growth (6 Skills)
 | Skill | Focus | What It Delivers |
 | :--- | :--- | :--- |
-| [`google-business-profile`](./skills/google-business-profile/SKILL.md) | Local | GBP categories, 750-char description, services, 4 weekly posts, Q&As |
-| [`review-reputation-manager`](./skills/review-reputation-manager/SKILL.md) | Local + E-Com | 1–5 star replies with de-escalation rules + compliant review-ask SMS/QR kit |
-| [`local-seo-pages-schema`](./skills/local-seo-pages-schema/SKILL.md) | Local · 🐍 Python | Localized service-area pages + `LocalBusiness` & `FAQPage` JSON-LD generator |
-| [`local-promo-event-campaigns`](./skills/local-promo-event-campaigns/SKILL.md) | Local | Margin-safe promos, print flyers, Nextdoor posts & neighbor partner pitches |
-| [`appointment-booking-followups`](./skills/appointment-booking-followups/SKILL.md) | Local | Missed-call text-back, 5-touch estimate follow-ups & no-show reminders |
-| [`hyperlocal-paid-ads`](./skills/hyperlocal-paid-ads/SKILL.md) | Local · 🐍 Python | Geo-targeted Meta, Google RSA & Nextdoor ads + strict character linter |
+| [`mp-google-business-profile`](./skills/mp-google-business-profile/SKILL.md) | Local | GBP categories, 750-char description, services, 4 weekly posts, Q&As |
+| [`mp-review-reputation-manager`](./skills/mp-review-reputation-manager/SKILL.md) | Local + E-Com | 1–5 star replies with de-escalation rules + compliant review-ask SMS/QR kit |
+| [`mp-local-seo-pages-schema`](./skills/mp-local-seo-pages-schema/SKILL.md) | Local · 🐍 Python | Localized service-area pages + `LocalBusiness` & `FAQPage` JSON-LD generator |
+| [`mp-local-promo-event-campaigns`](./skills/mp-local-promo-event-campaigns/SKILL.md) | Local | Margin-safe promos, print flyers, Nextdoor posts & neighbor partner pitches |
+| [`mp-appointment-booking-followups`](./skills/mp-appointment-booking-followups/SKILL.md) | Local | Missed-call text-back, 5-touch estimate follow-ups & no-show reminders |
+| [`mp-hyperlocal-paid-ads`](./skills/mp-hyperlocal-paid-ads/SKILL.md) | Local · 🐍 Python | Geo-targeted Meta, Google RSA & Nextdoor ads + strict character linter |
 
 ### 3. E-Commerce & AI Shopping Visibility / GEO (6 Skills)
 | Skill | Focus | What It Delivers |
 | :--- | :--- | :--- |
-| [`ecommerce-pdp-optimizer`](./skills/ecommerce-pdp-optimizer/SKILL.md) | E-Com · 🐍 Python | High-converting Shopify/DTC PDPs + `Product`/`Offer`/`FAQ` JSON-LD generator |
-| [`amazon-marketplace-listing`](./skills/amazon-marketplace-listing/SKILL.md) | E-Com · 🐍 Python | Amazon/Etsy/Walmart titles, 5 bullets, A+ wireframe & 249-byte backend linter |
-| [`geo-ai-shopping-visibility`](./skills/geo-ai-shopping-visibility/SKILL.md) | Both · 🐍 Python | ChatGPT/Gemini/Perplexity citation optimization + `llms.txt` generator |
-| [`cart-checkout-recovery`](./skills/cart-checkout-recovery/SKILL.md) | E-Com | Margin-smart 4-touch abandoned checkout + browse abandonment flows |
-| [`post-purchase-retention-flows`](./skills/post-purchase-retention-flows/SKILL.md) | E-Com | Anti-remorse welcome, delivery check-ins, replenishment & win-back flows |
-| [`bundle-offer-pricing-architect`](./skills/bundle-offer-pricing-architect/SKILL.md) | Both | AOV bundles, free-shipping thresholds, GWPs, tiered pricing & BFCM plans |
+| [`mp-ecommerce-pdp-optimizer`](./skills/mp-ecommerce-pdp-optimizer/SKILL.md) | E-Com · 🐍 Python | High-converting Shopify/DTC PDPs + `Product`/`Offer`/`FAQ` JSON-LD generator |
+| [`mp-amazon-marketplace-listing`](./skills/mp-amazon-marketplace-listing/SKILL.md) | E-Com · 🐍 Python | Amazon/Etsy/Walmart titles, 5 bullets, A+ wireframe & 249-byte backend linter |
+| [`mp-geo-ai-shopping-visibility`](./skills/mp-geo-ai-shopping-visibility/SKILL.md) | Both · 🐍 Python | ChatGPT/Gemini/Perplexity citation optimization + `llms.txt` generator |
+| [`mp-cart-checkout-recovery`](./skills/mp-cart-checkout-recovery/SKILL.md) | E-Com | Margin-smart 4-touch abandoned checkout + browse abandonment flows |
+| [`mp-post-purchase-retention-flows`](./skills/mp-post-purchase-retention-flows/SKILL.md) | E-Com | Anti-remorse welcome, delivery check-ins, replenishment & win-back flows |
+| [`mp-bundle-offer-pricing-architect`](./skills/mp-bundle-offer-pricing-architect/SKILL.md) | Both | AOV bundles, free-shipping thresholds, GWPs, tiered pricing & BFCM plans |
 
 ### 4. Short-Form Video, Social, UGC & Messaging (5 Skills)
 | Skill | Focus | What It Delivers |
 | :--- | :--- | :--- |
-| [`short-form-reels-tiktok`](./skills/short-form-reels-tiktok/SKILL.md) | Both | Timestamped 20–45s Reels/TikTok/Shorts scripts + 3 testable 0–3s hooks |
-| [`ugc-creator-briefs`](./skills/ugc-creator-briefs/SKILL.md) | Both | Creator outreach DMs, filming shot lists, 3-hook ad scripts & usage rights |
-| [`content-repurposing-engine`](./skills/content-repurposing-engine/SKILL.md) | Both | 1 pillar asset → 8 channel-native deliverables without voice dilution |
-| [`whatsapp-sms-commerce`](./skills/whatsapp-sms-commerce/SKILL.md) | Both | Compliant WhatsApp Business & SMS VIP drops, restock alerts & DM scripts |
-| [`social-calendar-campaign-kit`](./skills/social-calendar-campaign-kit/SKILL.md) | Both · 🐍 Python | Campaign brief, 3-phase launch playbook & 30-day CSV/Markdown calendar exporter |
+| [`mp-short-form-reels-tiktok`](./skills/mp-short-form-reels-tiktok/SKILL.md) | Both | Timestamped 20–45s Reels/TikTok/Shorts scripts + 3 testable 0–3s hooks |
+| [`mp-ugc-creator-briefs`](./skills/mp-ugc-creator-briefs/SKILL.md) | Both | Creator outreach DMs, filming shot lists, 3-hook ad scripts & usage rights |
+| [`mp-content-repurposing-engine`](./skills/mp-content-repurposing-engine/SKILL.md) | Both | 1 pillar asset → 8 channel-native deliverables without voice dilution |
+| [`mp-whatsapp-sms-commerce`](./skills/mp-whatsapp-sms-commerce/SKILL.md) | Both | Compliant WhatsApp Business & SMS VIP drops, restock alerts & DM scripts |
+| [`mp-social-calendar-campaign-kit`](./skills/mp-social-calendar-campaign-kit/SKILL.md) | Both · 🐍 Python | Campaign brief, 3-phase launch playbook & 30-day CSV/Markdown calendar exporter |
 
 ### 5. Conversion, Compliance & Profit Math (4 Skills)
 | Skill | Focus | What It Delivers |
 | :--- | :--- | :--- |
-| [`storefront-landing-cro`](./skills/storefront-landing-cro/SKILL.md) | Both | 7-point mobile CRO scorecard, top 5 quick wins & rewritten hero block |
-| [`email-deliverability-copy-qa`](./skills/email-deliverability-copy-qa/SKILL.md) | Both · 🐍 Python | Email campaign copywriter + spam-trigger, length & deliverability auditor |
-| [`ad-policy-ftc-compliance`](./skills/ad-policy-ftc-compliance/SKILL.md) | Both | Meta/Google/TikTok policy, FTC pricing/review, TCPA SMS & AI disclosure audit |
-| [`ecommerce-local-profit-math`](./skills/ecommerce-local-profit-math/SKILL.md) | Both · 🐍 Python | Break-even ROAS, discount margin impact, local lead ROI, A/B math & UTM builder |
+| [`mp-storefront-landing-cro`](./skills/mp-storefront-landing-cro/SKILL.md) | Both | 7-point mobile CRO scorecard, top 5 quick wins & rewritten hero block |
+| [`mp-email-deliverability-copy-qa`](./skills/mp-email-deliverability-copy-qa/SKILL.md) | Both · 🐍 Python | Email campaign copywriter + spam-trigger, length & deliverability auditor |
+| [`mp-ad-policy-ftc-compliance`](./skills/mp-ad-policy-ftc-compliance/SKILL.md) | Both | Meta/Google/TikTok policy, FTC pricing/review, TCPA SMS & AI disclosure audit |
+| [`mp-ecommerce-local-profit-math`](./skills/mp-ecommerce-local-profit-math/SKILL.md) | Both · 🐍 Python | Break-even ROAS, discount margin impact, local lead ROI, A/B math & UTM builder |
 
 ---
 
@@ -218,25 +273,25 @@ python3 scripts/validate_skills.py --write-manifest
 python3 scripts/package_zips.py
 
 # 3. Calculate e-commerce break-even ROAS & 15%-discount margin impact
-python3 skills/ecommerce-local-profit-math/scripts/growth_math.py ecom-margin \
+python3 skills/mp-ecommerce-local-profit-math/scripts/growth_math.py ecom-margin \
   --aov 85 --cogs 24 --shipping 8 --discount-pct 15
 
 # 4. Calculate local service ad ROI & max break-even Cost Per Lead
-python3 skills/ecommerce-local-profit-math/scripts/growth_math.py local-roi \
+python3 skills/mp-ecommerce-local-profit-math/scripts/growth_math.py local-roi \
   --avg-job 450 --gross-margin-pct 65 --close-rate-pct 35 --ad-spend 1500 --leads 40
 
 # 5. Generate valid LocalBusiness JSON-LD schema
-python3 skills/local-seo-pages-schema/scripts/schema_gen.py local-business \
+python3 skills/mp-local-seo-pages-schema/scripts/schema_gen.py local-business \
   --name "Summit Plumbing Co" --type Plumber --url "https://example.com" \
   --phone "+1-512-555-0199" --street "120 Main St" --city "Austin" --region "TX" --postal "78701"
 
 # 6. Audit an email subject, preview text, and body for spam triggers
-python3 skills/email-deliverability-copy-qa/scripts/email_audit.py \
+python3 skills/mp-email-deliverability-copy-qa/scripts/email_audit.py \
   --subject "Spring bundle restocked" --preview "Free US shipping over $60 through Sunday." \
   --body "Hi Alex, Our Trail Kit is back in stock with 30-day free exchanges."
 
 # 7. Export a 30-day local or e-commerce content calendar as CSV
-python3 skills/social-calendar-campaign-kit/scripts/calendar_export.py \
+python3 skills/mp-social-calendar-campaign-kit/scripts/calendar_export.py \
   --vertical local --start-date 2026-05-01 --days 30 --theme "Spring Tune-Up Special" --format csv
 ```
 
@@ -265,12 +320,12 @@ market-pilot/
 
 ## Example Prompts
 
-- *"Use `google-business-profile` to rewrite my Austin dental clinic's GBP description, services, and 4 weekly posts."*
-- *"Use `ecommerce-pdp-optimizer` to rewrite this Shopify product page and output valid `Product` + `FAQPage` JSON-LD."*
-- *"Use `geo-ai-shopping-visibility` to generate an `llms.txt` file and 6 citation-ready FAQ blocks for my coffee roastery."*
-- *"Use `ecommerce-local-profit-math` to check whether a 20%-off BFCM sale on our $75 AOV / $22 COGS kit is profitable."*
-- *"Use `ad-policy-ftc-compliance` to audit these 5 Meta skincare ads before we launch."*
-- *"Use `short-form-reels-tiktok` to write 3 before/after Reels scripts for our mobile auto detailing shop with 3 hook variations."*
+- *"Use `mp-google-business-profile` to rewrite my Austin dental clinic's GBP description, services, and 4 weekly posts."*
+- *"Use `mp-ecommerce-pdp-optimizer` to rewrite this Shopify product page and output valid `Product` + `FAQPage` JSON-LD."*
+- *"Use `mp-geo-ai-shopping-visibility` to generate an `llms.txt` file and 6 citation-ready FAQ blocks for my coffee roastery."*
+- *"Use `mp-ecommerce-local-profit-math` to check whether a 20%-off BFCM sale on our $75 AOV / $22 COGS kit is profitable."*
+- *"Use `mp-ad-policy-ftc-compliance` to audit these 5 Meta skincare ads before we launch."*
+- *"Use `mp-short-form-reels-tiktok` to write 3 before/after Reels scripts for our mobile auto detailing shop with 3 hook variations."*
 
 ---
 

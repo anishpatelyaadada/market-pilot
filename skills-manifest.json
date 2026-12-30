@@ -3,169 +3,169 @@
   "version": "2.0.0",
   "total_skills": 24,
   "skills": {
-    "ad-policy-ftc-compliance": {
-      "hash": "949221766c3f9dd9",
+    "mp-ad-policy-ftc-compliance": {
+      "hash": "b6f5c50fb681ae1b",
       "files": 1,
       "category": "conversion-ops",
       "vertical": "both",
       "has_scripts": false
     },
-    "amazon-marketplace-listing": {
-      "hash": "2ee8e5a244e57a1f",
+    "mp-amazon-marketplace-listing": {
+      "hash": "fcc7050abfc10598",
       "files": 2,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": true
     },
-    "appointment-booking-followups": {
-      "hash": "58de5de1e83aae37",
+    "mp-appointment-booking-followups": {
+      "hash": "31a0e49f1e4adc18",
       "files": 1,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": false
     },
-    "brand-voice-dna": {
-      "hash": "2cc1cb66568b044d",
+    "mp-brand-voice-dna": {
+      "hash": "3c843d366a1146ff",
       "files": 1,
       "category": "foundation",
       "vertical": "both",
       "has_scripts": false
     },
-    "bundle-offer-pricing-architect": {
-      "hash": "1f1dc068c68479b5",
+    "mp-bundle-offer-pricing-architect": {
+      "hash": "fb33e8d1960b4666",
       "files": 1,
       "category": "ecommerce",
       "vertical": "both",
       "has_scripts": false
     },
-    "cart-checkout-recovery": {
-      "hash": "705e4d2e33429d93",
+    "mp-cart-checkout-recovery": {
+      "hash": "c0e3e5a7c0a36bbe",
       "files": 1,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": false
     },
-    "competitor-store-audit": {
-      "hash": "ad461e2b68ef9708",
+    "mp-competitor-store-audit": {
+      "hash": "a457371d25807644",
       "files": 1,
       "category": "foundation",
       "vertical": "both",
       "has_scripts": false
     },
-    "content-repurposing-engine": {
-      "hash": "d2651f3346c4d18c",
+    "mp-content-repurposing-engine": {
+      "hash": "a875323343e1b3e0",
       "files": 1,
       "category": "social-video",
       "vertical": "both",
       "has_scripts": false
     },
-    "customer-review-voc-miner": {
-      "hash": "aab1866c8d9848fb",
+    "mp-customer-review-voc-miner": {
+      "hash": "dac02e5b7956d30f",
       "files": 1,
       "category": "foundation",
       "vertical": "both",
       "has_scripts": false
     },
-    "ecommerce-local-profit-math": {
-      "hash": "afecb26f01aa2dd3",
+    "mp-ecommerce-local-profit-math": {
+      "hash": "54884ad4cb6e6c34",
       "files": 3,
       "category": "conversion-ops",
       "vertical": "both",
       "has_scripts": true
     },
-    "ecommerce-pdp-optimizer": {
-      "hash": "df12118ed7897b65",
+    "mp-ecommerce-pdp-optimizer": {
+      "hash": "131890b90a91a6d3",
       "files": 2,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": true
     },
-    "email-deliverability-copy-qa": {
-      "hash": "e99b6a66f272edb5",
+    "mp-email-deliverability-copy-qa": {
+      "hash": "7b64325fb2012ba2",
       "files": 2,
       "category": "conversion-ops",
       "vertical": "both",
       "has_scripts": true
     },
-    "geo-ai-shopping-visibility": {
-      "hash": "c3ff1bcd53189aef",
+    "mp-geo-ai-shopping-visibility": {
+      "hash": "77acbb211cf4aa78",
       "files": 2,
       "category": "ecommerce",
       "vertical": "both",
       "has_scripts": true
     },
-    "google-business-profile": {
-      "hash": "5674a7248788fbce",
+    "mp-google-business-profile": {
+      "hash": "e8de32b88d865081",
       "files": 1,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": false
     },
-    "hyperlocal-paid-ads": {
-      "hash": "947063408bc71fbf",
+    "mp-hyperlocal-paid-ads": {
+      "hash": "ab9966d8506fddfb",
       "files": 2,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": true
     },
-    "local-promo-event-campaigns": {
-      "hash": "d0990d2f9c711fcc",
+    "mp-local-promo-event-campaigns": {
+      "hash": "32eaf465f7cfd166",
       "files": 1,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": false
     },
-    "local-seo-pages-schema": {
-      "hash": "916042800d0a60e1",
+    "mp-local-seo-pages-schema": {
+      "hash": "503309de5a7f988f",
       "files": 2,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": true
     },
-    "post-purchase-retention-flows": {
-      "hash": "dc9599512b32bb59",
+    "mp-post-purchase-retention-flows": {
+      "hash": "69e525ac82abd979",
       "files": 1,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": false
     },
-    "review-reputation-manager": {
-      "hash": "03e6873fb8653585",
+    "mp-review-reputation-manager": {
+      "hash": "01a3fd0193f09d6a",
       "files": 1,
       "category": "local-business",
       "vertical": "both",
       "has_scripts": false
     },
-    "short-form-reels-tiktok": {
-      "hash": "5e38fd9b9cb91885",
+    "mp-short-form-reels-tiktok": {
+      "hash": "415a6b7be1ef082f",
       "files": 1,
       "category": "social-video",
       "vertical": "both",
       "has_scripts": false
     },
-    "social-calendar-campaign-kit": {
-      "hash": "7b45b9f8d80c5c79",
+    "mp-social-calendar-campaign-kit": {
+      "hash": "90f69a9d0209e258",
       "files": 2,
       "category": "social-video",
       "vertical": "both",
       "has_scripts": true
     },
-    "storefront-landing-cro": {
-      "hash": "f0d0d88c3ef52f70",
+    "mp-storefront-landing-cro": {
+      "hash": "a4d80f65e1d5303b",
       "files": 1,
       "category": "conversion-ops",
       "vertical": "both",
       "has_scripts": false
     },
-    "ugc-creator-briefs": {
-      "hash": "5444a26979839d9b",
+    "mp-ugc-creator-briefs": {
+      "hash": "773e0cb48717e8f5",
       "files": 1,
       "category": "social-video",
       "vertical": "both",
       "has_scripts": false
     },
-    "whatsapp-sms-commerce": {
-      "hash": "275618fa29e483ba",
+    "mp-whatsapp-sms-commerce": {
+      "hash": "dcc8e523ba4d5b67",
       "files": 1,
       "category": "social-video",
       "vertical": "both",
