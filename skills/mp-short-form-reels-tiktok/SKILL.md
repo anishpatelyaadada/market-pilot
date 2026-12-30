@@ -2,17 +2,17 @@
 name: mp-short-form-reels-tiktok
 description: >-
   Writes retention-engineered 20-to-45 second short-form video scripts for
-  Instagram Reels, TikTok, YouTube Shorts, and Facebook Reels tailored to local
-  businesses and e-commerce products, including 0-3s visual/spoken hooks, shot
+  Instagram Reels, TikTok, YouTube Shorts, and LinkedIn Video tailored to any
+  business (local, e-commerce, B2B, or enterprise), including 0-3s hooks, shot
   lists, captions, and CTAs. Use when scripting vertical short-form videos.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: social-video
-  vertical: both
+  vertical: universal
 ---
 
 # Short-Form Video Scriptwriter (Reels, TikTok & Shorts)

@@ -1,18 +1,18 @@
 ---
 name: mp-content-repurposing-engine
 description: >-
-  Transforms one pillar asset (a product shoot, customer transformation, video
-  transcript, FAQ, or founder story) into 8 channel-native marketing assets for
-  local businesses and e-commerce stores while preserving authentic brand voice.
-  Use when multiplying one piece of content across channels.
+  Transforms one pillar asset (a video, webinar, customer story, FAQ, or
+  article) into 8 channel-native marketing assets for any business—from local
+  shops and e-commerce brands to B2B and enterprise teams—while preserving
+  authentic brand voice. Use when multiplying one piece of content across channels.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: social-video
-  vertical: both
+  vertical: universal
 ---
 
 # Content Repurposing Engine (1 → 8)

@@ -80,10 +80,10 @@ jobs:
           const input = reqs.map((r) => JSON.stringify(r)).join("\n") + "\n";
           const out = execFileSync("node", ["bin/market-pilot.mjs", "mcp"], { input, encoding: "utf8" });
           const lines = out.trim().split(/\r?\n/).map((l) => JSON.parse(l));
-          if (lines.length !== 4 || lines[2].result.prompts.length !== 30) {
+          if (lines.length !== 4 || lines[1].result.tools.length !== 13 || lines[2].result.prompts.length !== 30) {
             throw new Error("Node MCP server smoke test failed");
           }
-          console.log("OK: Node MCP server verified (9 tools, 30 prompts)");
+          console.log("OK: Node MCP server verified (13 tools, 30 prompts)");
           JS
 
       - name: Verify POSIX .zip packaging

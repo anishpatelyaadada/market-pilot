@@ -1,18 +1,18 @@
 ---
 name: mp-storefront-landing-cro
 description: >-
-  Audits and rewrites e-commerce homepages, collection pages, and local service
-  landing pages for higher mobile conversion rate (CRO), targeting above-the-fold
-  clarity, thumb-zone CTAs, trust signals, and checkout or booking friction. Use
-  when diagnosing low conversion rates or redesigning landing pages.
+  Audits and rewrites homepages, e-commerce product/collection pages, B2B demo
+  pages, and local service landing pages for higher conversion rate (CRO),
+  targeting above-the-fold clarity, mobile CTAs, trust signals, and friction.
+  Use when diagnosing low conversion rates or redesigning landing pages.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: conversion-ops
-  vertical: both
+  vertical: universal
 ---
 
 # Storefront & Local Landing Page CRO Auditor
@@ -42,3 +42,7 @@ Score each area from **1–5** and pinpoint specific leaks:
 2. **Top 5 Quick Wins (Ranked by Impact / Effort):** Exact element to change, why it's leaking conversions, and how to test it.
 3. **Rewritten Above-the-Fold Hero Block:** New Headline (≤ 10 words), Subheadline (≤ 22 words), Primary CTA button label, Micro-trust line, and Visual/Photo direction.
 4. **Next 2 A/B Test Hypotheses:** Structured as `If we change [X] to [Y], then [KPI] will improve because [buyer friction].`
+
+## Guardrails
+- Base CRO diagnoses on observable page friction and provided funnel data—never fabricate benchmark lift promises.
+- Never recommend deceptive dark patterns (fake scarcity timers, hidden fees, or pre-checked upsell boxes).

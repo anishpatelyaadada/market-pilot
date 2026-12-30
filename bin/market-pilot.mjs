@@ -345,6 +345,130 @@ function buildUtm({ url, source, medium, campaign, content = "", term = "" }) {
   return u.toString();
 }
 
+function generateLocalSchema({ name, type = "LocalBusiness", url, phone, street, city, region, postal, country = "US", areas = "", price = "" }) {
+  const payload = {
+    "@context": "https://schema.org",
+    "@type": type,
+    name,
+    url,
+    telephone: phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: street,
+      addressLocality: city,
+      addressRegion: region,
+      postalCode: postal,
+      addressCountry: country,
+    },
+  };
+  if (price) payload.priceRange = price;
+  if (areas) payload.areaServed = areas.split(",").map((s) => s.trim()).filter(Boolean).map((n) => ({ "@type": "City", name: n }));
+  return `<script type="application/ld+json">\n${JSON.stringify(payload, null, 2)}\n</script>`;
+}
+
+function generateProductSchema({ name, brand, sku, url, description, price, currency = "USD", availability = "InStock", return_days }) {
+  const availMap = {
+    InStock: "https://schema.org/InStock",
+    OutOfStock: "https://schema.org/OutOfStock",
+    PreOrder: "https://schema.org/PreOrder",
+    BackOrder: "https://schema.org/BackOrder",
+  };
+  const offer = {
+    "@type": "Offer",
+    url,
+    priceCurrency: String(currency).toUpperCase(),
+    price: Number(price).toFixed(2),
+    availability: availMap[availability] || availMap.InStock,
+    itemCondition: "https://schema.org/NewCondition",
+  };
+  if (return_days !== undefined && return_days !== null) {
+    offer.hasMerchantReturnPolicy = {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "US",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: Number(return_days),
+    };
+  }
+  const payload = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    sku,
+    brand: { "@type": "Brand", name: brand },
+    offers: offer,
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(payload, null, 2)}\n</script>`;
+}
+
+function generateLlmsTxt({ name, summary, url, contact = "", facts = [], links = [] }) {
+  const lines = [`# ${name}`, "", `> ${summary}`, "", `Website: ${url}`];
+  if (contact) lines.push(`Contact: ${contact}`);
+  if (facts.length) {
+    lines.push("", "## Key Verified Facts", "");
+    for (const f of facts) lines.push(`- ${String(f).trim()}`);
+  }
+  if (links.length) {
+    lines.push("", "## Canonical Pages", "");
+    for (const item of links) {
+      const [title, href, desc = ""] = String(item).split("::").map((p) => p.trim());
+      if (title && href) lines.push(`- [${title}](${href})${desc ? `: ${desc}` : ""}`);
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+
+function exportCalendar({ vertical = "universal", start_date, days = 30, theme = "Monthly Growth Campaign", format = "markdown" }) {
+  const templates = {
+    local: {
+      1: ["Google Business Profile", "Educate", "GBP Update + Photo", `Answer #1 customer question for ${theme}`, "Call / Book"],
+      2: ["Instagram Reels / TikTok", "Proof", "30s Before & After", `Real customer transformation tied to ${theme}`, "Link in bio"],
+      4: ["Facebook / Nextdoor", "Story", "Local Behind-the-Scenes", `Meet the team & neighborhood spotlight (${theme})`, "Comment / DM"],
+      5: ["Email / SMS", "Offer", "Weekend Special", `Margin-safe value-add promo for ${theme}`, "Claim Spot"],
+    },
+    ecommerce: {
+      1: ["Instagram Reels / TikTok", "Educate", "30s Product Demo", `3-second problem hook + live demo (${theme})`, "Shop Link"],
+      2: ["Email Newsletter", "Story", "Founder / Customer Story", `Why we built this + verified customer win (${theme})`, "Explore Collection"],
+      4: ["Instagram Carousel", "Proof", "6-Slide Comparison", `Us vs. generic alternatives + sizing/care guide (${theme})`, "Save & Shop"],
+      5: ["SMS / WhatsApp + Shorts", "Offer", "VIP Bundle Drop", `Bundle / free-shipping threshold spotlight (${theme})`, "Shop Bundle"],
+    },
+    b2b: {
+      1: ["LinkedIn", "Educate", "Framework Text Post", `Tactical teardown or costly mistake tied to ${theme}`, "Comment / Save"],
+      2: ["Email Newsletter", "Proof", "Mini Case Study", `How a client solved ${theme} with concrete steps`, "Book Walkthrough"],
+      4: ["LinkedIn + YouTube Shorts", "Story", "PDF Carousel / 45s Clip", `Executive POV or behind-the-scenes process (${theme})`, "Download Guide"],
+      5: ["Email / LinkedIn DM", "Offer", "Direct Lead Magnet", `Free audit, template, or briefing for ${theme}`, "Request Access"],
+    },
+    universal: {
+      1: ["Primary Social Channel", "Educate", "How-To / Checklist", `Solve the #1 customer question around ${theme}`, "Save / Share"],
+      2: ["Short-Form Video", "Proof", "30-45s Demo or Result", `Real customer win or visual proof (${theme})`, "Visit Link"],
+      4: ["Email Newsletter", "Story", "Behind-the-Scenes / POV", `Practical lesson + honest takeaway on ${theme}`, "Reply / Read"],
+      5: ["Primary Social + Direct", "Offer", "Clear Value Offer", `Direct pitch with risk reversal for ${theme}`, "Get Started"],
+    },
+  };
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const tpl = templates[vertical] || templates.universal;
+  const start = new Date(`${start_date}T00:00:00Z`);
+  const rows = [];
+  for (let i = 0; i < Math.max(1, Number(days)); i++) {
+    const d = new Date(start.getTime() + i * 86400000);
+    const dow = d.getUTCDay();
+    if (tpl[dow]) {
+      const [ch, pillar, fmt, hook, cta] = tpl[dow];
+      rows.push([d.toISOString().slice(0, 10), dayNames[dow], ch, pillar, fmt, hook, cta, "Planned"]);
+    }
+  }
+  const headers = ["Date", "Day", "Channel", "Pillar", "Format", "Working_Hook", "Primary_CTA", "Status"];
+  if (format === "csv") {
+    const esc = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+    return [headers.join(","), ...rows.map((r) => r.map(esc).join(","))].join("\n") + "\n";
+  }
+  return [
+    `| ${headers.join(" | ")} |`,
+    `| ${headers.map(() => "---").join(" | ")} |`,
+    ...rows.map((r) => `| ${r.join(" | ")} |`),
+  ].join("\n") + "\n";
+}
+
 const MCP_TOOLS = [
   {
     name: "mp_list_skills",
@@ -435,6 +559,77 @@ const MCP_TOOLS = [
     },
   },
   {
+    name: "mp_generate_local_schema",
+    description: "Generate valid LocalBusiness JSON-LD structured data for local SEO.",
+    inputSchema: {
+      type: "object",
+      required: ["name", "url", "phone", "street", "city", "region", "postal"],
+      properties: {
+        name: { type: "string" },
+        type: { type: "string" },
+        url: { type: "string" },
+        phone: { type: "string" },
+        street: { type: "string" },
+        city: { type: "string" },
+        region: { type: "string" },
+        postal: { type: "string" },
+        country: { type: "string" },
+        areas: { type: "string" },
+        price: { type: "string" },
+      },
+    },
+  },
+  {
+    name: "mp_generate_product_schema",
+    description: "Generate valid Product + Offer JSON-LD structured data for e-commerce PDPs and AI shopping agents.",
+    inputSchema: {
+      type: "object",
+      required: ["name", "brand", "sku", "url", "description", "price"],
+      properties: {
+        name: { type: "string" },
+        brand: { type: "string" },
+        sku: { type: "string" },
+        url: { type: "string" },
+        description: { type: "string" },
+        price: { type: "number" },
+        currency: { type: "string" },
+        availability: { type: "string" },
+        return_days: { type: "integer" },
+      },
+    },
+  },
+  {
+    name: "mp_generate_llms_txt",
+    description: "Generate an AI-search ready llms.txt file for any business website (GEO/AEO).",
+    inputSchema: {
+      type: "object",
+      required: ["name", "summary", "url"],
+      properties: {
+        name: { type: "string" },
+        summary: { type: "string" },
+        url: { type: "string" },
+        contact: { type: "string" },
+        facts: { type: "array", items: { type: "string" } },
+        links: { type: "array", items: { type: "string" } },
+      },
+    },
+  },
+  {
+    name: "mp_export_calendar",
+    description: "Generate a 30-day universal, local, e-commerce, or B2B content calendar in Markdown or CSV.",
+    inputSchema: {
+      type: "object",
+      required: ["start_date"],
+      properties: {
+        vertical: { type: "string", enum: ["universal", "local", "ecommerce", "b2b"] },
+        start_date: { type: "string" },
+        days: { type: "integer" },
+        theme: { type: "string" },
+        format: { type: "string", enum: ["markdown", "csv"] },
+      },
+    },
+  },
+  {
     name: "mp_build_utm",
     description: "Build a clean normalized UTM tracking URL for GA4 and Shopify.",
     inputSchema: {
@@ -505,6 +700,10 @@ function serveMcpStdio() {
         else if (tname === "mp_calc_local_roi") out = calcLocalRoi(a);
         else if (tname === "mp_calc_ab_test") out = calcAbTest(a);
         else if (tname === "mp_calc_b2b_funnel") out = calcB2bFunnel(a);
+        else if (tname === "mp_generate_local_schema") return send({ content: [{ type: "text", text: generateLocalSchema(a) }] });
+        else if (tname === "mp_generate_product_schema") return send({ content: [{ type: "text", text: generateProductSchema(a) }] });
+        else if (tname === "mp_generate_llms_txt") return send({ content: [{ type: "text", text: generateLlmsTxt(a) }] });
+        else if (tname === "mp_export_calendar") return send({ content: [{ type: "text", text: exportCalendar(a) }] });
         else if (tname === "mp_build_utm") return send({ content: [{ type: "text", text: buildUtm(a) }] });
         else return send({ isError: true, content: [{ type: "text", text: `Unknown tool: ${tname}` }] });
         return send({ content: [{ type: "text", text: JSON.stringify(out, null, 2) }] });

@@ -11,7 +11,7 @@ compatibility: >-
   Optional Python 3 for scripts/schema_gen.py (zero external dependencies).
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: local-business
   vertical: local
 ---
@@ -60,3 +60,7 @@ See [scripts/schema_gen.py](./scripts/schema_gen.py) for `faq` mode and `--hours
 
 ## Step 4: NAP Consistency Audit Checklist
 Remind the user to keep exact character-for-character NAP alignment across: Google Business Profile, Apple Business Connect, Bing Places, Yelp, Facebook, Nextdoor, BBB, and top industry directories.
+
+## Guardrails
+- Never generate doorway pages that only swap city names across identical copy—each location page must provide unique local context.
+- Never fabricate local addresses, service areas, licenses, or review ratings inside JSON-LD markup.

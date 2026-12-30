@@ -10,9 +10,9 @@ compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: conversion-ops
-  vertical: both
+  vertical: universal
 ---
 
 # Ad Policy, FTC & AI Disclosure Compliance Auditor

@@ -169,7 +169,7 @@ Connecting via MCP gives your AI client live access to **all 30 `mp-*` skills (P
 }
 ```
 
-Or run the **Python 3 MCP server** locally (all 13 tools including JSON-LD, `llms.txt`, and calendar export):
+Or run the **Python 3 MCP server** locally (exact same 13 tools + 30 prompts):
 
 ```json
 {
@@ -212,6 +212,44 @@ Every skill in this repository starts with **`mp-`** (`mp-brand-voice-dna`, `mp-
 > *"First run `mp-brand-voice-dna` on our company notes, then use `mp-seo-content-strategy` for our Q3 pillar plan, and audit the final landing copy with `mp-ad-policy-ftc-compliance`."*
 
 *(Not sure which skill to pick? Call `/market-pilot` and the root router will select the right `mp-*` skill for your business scale automatically.)*
+
+<details>
+<summary><b>Copy-Paste Quick-Call Prompts for All 30 Skills</b></summary>
+
+| Slash / Skill Call | Ready-to-Paste Prompt |
+| :--- | :--- |
+| `/mp-brand-voice-dna` | *"Use `mp-brand-voice-dna` to interview me in 5 questions and build our 1-page brand voice guide."* |
+| `/mp-customer-review-voc-miner` | *"Use `mp-customer-review-voc-miner` on these reviews/tickets to extract top buying hooks and objections."* |
+| `/mp-competitor-store-audit` | *"Use `mp-competitor-store-audit` to compare us against these 2 competitors and find 3 positioning gaps."* |
+| `/mp-google-business-profile` | *"Use `mp-google-business-profile` to write our 750-char GBP description, services, Q&As, and 4 weekly posts."* |
+| `/mp-review-reputation-manager` | *"Use `mp-review-reputation-manager` to draft calm replies to these 1-star and 5-star reviews plus a compliant review-ask kit."* |
+| `/mp-local-seo-pages-schema` | *"Use `mp-local-seo-pages-schema` to write our city service page and generate LocalBusiness JSON-LD."* |
+| `/mp-local-promo-event-campaigns` | *"Use `mp-local-promo-event-campaigns` to plan a slow-day neighborhood promo with flyer, GBP, and Nextdoor copy."* |
+| `/mp-appointment-booking-followups` | *"Use `mp-appointment-booking-followups` to write our missed-call text-back, 5-touch quote follow-up, and no-show reminders."* |
+| `/mp-hyperlocal-paid-ads` | *"Use `mp-hyperlocal-paid-ads` to write geo-targeted Meta + Google RSA ads and lint every character limit."* |
+| `/mp-ecommerce-pdp-optimizer` | *"Use `mp-ecommerce-pdp-optimizer` to rewrite this product page and generate Product + Offer + FAQ JSON-LD."* |
+| `/mp-amazon-marketplace-listing` | *"Use `mp-amazon-marketplace-listing` to write our Amazon title, 5 bullets, A+ outline, and 249-byte backend terms."* |
+| `/mp-geo-ai-shopping-visibility` | *"Use `mp-geo-ai-shopping-visibility` to generate our `llms.txt` file and 6 citation-ready FAQ blocks for AI search."* |
+| `/mp-cart-checkout-recovery` | *"Use `mp-cart-checkout-recovery` to build a 4-touch abandoned checkout flow without discounting Email 1."* |
+| `/mp-post-purchase-retention-flows` | *"Use `mp-post-purchase-retention-flows` to write our post-purchase welcome, care guide, review ask, and win-back flow."* |
+| `/mp-bundle-offer-pricing-architect` | *"Use `mp-bundle-offer-pricing-architect` to design 3 margin-safe Good/Better/Best tiers or AOV bundles."* |
+| `/mp-b2b-linkedin-demand-gen` | *"Use `mp-b2b-linkedin-demand-gen` to write 3 executive LinkedIn posts and a 10-slide PDF carousel outline."* |
+| `/mp-cold-outreach-prospecting` | *"Use `mp-cold-outreach-prospecting` to write a 4-touch B2B/partnership cold email and LinkedIn DM sequence."* |
+| `/mp-case-study-proposal-writer` | *"Use `mp-case-study-proposal-writer` to turn these client call notes into a 1-page case study and 3-tier proposal."* |
+| `/mp-pr-press-podcast-pitch` | *"Use `mp-pr-press-podcast-pitch` to draft a clean press release, journalist email, and 3 podcast episode pitches."* |
+| `/mp-short-form-reels-tiktok` | *"Use `mp-short-form-reels-tiktok` to script 3 vertical 30-second videos with 3 testable 0–3s hooks each."* |
+| `/mp-ugc-creator-briefs` | *"Use `mp-ugc-creator-briefs` to write a creator outreach DM, 8-clip shot list, 3-hook script, and usage-rights checklist."* |
+| `/mp-content-repurposing-engine` | *"Use `mp-content-repurposing-engine` to turn this customer win into 8 channel-native assets without losing our voice."* |
+| `/mp-whatsapp-sms-commerce` | *"Use `mp-whatsapp-sms-commerce` to write a TCPA-compliant VIP drop, restock alert, and guided DM sales script."* |
+| `/mp-social-calendar-campaign-kit` | *"Use `mp-social-calendar-campaign-kit` to export a 30-day Q2 content calendar as CSV for our team."* |
+| `/mp-seo-content-strategy` | *"Use `mp-seo-content-strategy` to build a revenue-first keyword cluster plan and a detailed writer SEO brief."* |
+| `/mp-storefront-landing-cro` | *"Use `mp-storefront-landing-cro` to audit our landing page across 7 CRO dimensions and rewrite the hero."* |
+| `/mp-email-deliverability-copy-qa` | *"Use `mp-email-deliverability-copy-qa` to draft our campaign email and run the Python spam-trigger audit."* |
+| `/mp-ad-policy-ftc-compliance` | *"Use `mp-ad-policy-ftc-compliance` to audit these ads and influencer scripts for Meta/Google/FTC/AI disclosure risks."* |
+| `/mp-ecommerce-local-profit-math` | *"Use `mp-ecommerce-local-profit-math` to calculate our break-even ROAS, local CPL, or B2B CAC/LTV payback."* |
+| `/mp-executive-roi-reporter` | *"Use `mp-executive-roi-reporter` to turn these monthly GA4/ad/CRM metrics into an executive ROI report."* |
+
+</details>
 
 ---
 

@@ -1,19 +1,19 @@
 ---
 name: mp-email-deliverability-copy-qa
 description: >-
-  Writes promotional and newsletter emails for local businesses and e-commerce
-  stores and audits drafts for spam triggers, subject-line truncation, link
-  density, and deliverability hygiene using the bundled Python email auditor.
-  Use when drafting campaigns or fixing low open and click rates.
+  Writes promotional, lifecycle, and newsletter emails for any business and
+  audits drafts for spam triggers, subject-line truncation, link density, and
+  deliverability hygiene using the bundled Python email auditor. Use when
+  drafting campaigns or fixing low open and click rates.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
   Optional Python 3 for scripts/email_audit.py (zero external dependencies).
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: conversion-ops
-  vertical: both
+  vertical: universal
 ---
 
 # Email Copywriter & Deliverability QA Auditor

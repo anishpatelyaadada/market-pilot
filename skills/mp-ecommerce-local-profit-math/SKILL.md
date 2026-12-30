@@ -1,10 +1,10 @@
 ---
 name: mp-ecommerce-local-profit-math
 description: >-
-  Calculates e-commerce and local business marketing unit economics (break-even
-  ROAS, MER, discount margin impact, CAC, LTV, local lead-to-job ROI, and A/B
-  test statistical significance) and builds validated UTM tracking URLs using
-  bundled Python calculators. Use when evaluating ad spend, discounts, or tests.
+  Calculates marketing unit economics for any business—e-commerce break-even
+  ROAS and discount margin impact, local service lead-to-job ROI, B2B/enterprise
+  CAC/LTV payback, and A/B test statistical significance—plus normalized UTM
+  URLs using bundled Python calculators. Use when evaluating spend, offers, or tests.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
@@ -12,9 +12,9 @@ compatibility: >-
   (zero external dependencies).
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: conversion-ops
-  vertical: both
+  vertical: universal
 ---
 
 # E-Commerce & Local Business Profit Math + UTM Builder
@@ -85,3 +85,7 @@ python3 ./scripts/utm_builder.py \
 ## Output Standards
 - Present the exact numbers returned by the scripts inside a concise executive summary table.
 - Translate every metric into a **plain-English business decision** (e.g., *"At a 15% discount your break-even ROAS jumps from 1.70x to 2.24x—consider a free gift add-on instead"*).
+
+## Guardrails
+- Always execute the bundled Python calculators instead of doing mental arithmetic.
+- Never invent baseline conversion rates, margins, or ad costs—clearly label any assumed inputs as `[Assumption]`.
