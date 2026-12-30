@@ -1,0 +1,53 @@
+{
+  "name": "market-pilot",
+  "version": "2.0.0",
+  "description": "24 AI marketing skills + zero-dependency MCP server and CLI tools for local businesses and e-commerce stores (Claude, ChatGPT, Gemini, Codex, Cursor, Antigravity).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "market-pilot": "./bin/market-pilot.mjs"
+  },
+  "files": [
+    "bin/",
+    "mcp/",
+    "scripts/",
+    "skills/",
+    "references/",
+    "assets/",
+    "SKILL.md",
+    "skills-manifest.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "agent-skills",
+    "marketing",
+    "local-business",
+    "ecommerce",
+    "shopify",
+    "google-business-profile",
+    "geo",
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anishpatelyaadada/market-pilot.git"
+  },
+  "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+  "bugs": {
+    "url": "https://github.com/anishpatelyaadada/market-pilot/issues"
+  },
+  "scripts": {
+    "mcp": "node ./bin/market-pilot.mjs mcp",
+    "install-skills": "node ./bin/market-pilot.mjs install --target all",
+    "validate": "python3 ./scripts/validate_skills.py",
+    "package": "python3 ./scripts/package_zips.py"
+  }
+}
