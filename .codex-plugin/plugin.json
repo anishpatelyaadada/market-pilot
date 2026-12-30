@@ -1,0 +1,66 @@
+{
+  "name": "market-pilot",
+  "description": "24 specialized AI marketing skills and Python tools for local businesses and e-commerce stores.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Anish Patel",
+    "url": "https://github.com/anishpatelyaadada"
+  },
+  "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+  "repository": "https://github.com/anishpatelyaadada/market-pilot",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "local-business",
+    "ecommerce",
+    "shopify",
+    "amazon",
+    "google-business-profile",
+    "geo",
+    "copywriting",
+    "cro"
+  ],
+  "skills": [
+    "./skills/brand-voice-dna",
+    "./skills/customer-review-voc-miner",
+    "./skills/competitor-store-audit",
+    "./skills/google-business-profile",
+    "./skills/review-reputation-manager",
+    "./skills/local-seo-pages-schema",
+    "./skills/local-promo-event-campaigns",
+    "./skills/appointment-booking-followups",
+    "./skills/hyperlocal-paid-ads",
+    "./skills/ecommerce-pdp-optimizer",
+    "./skills/amazon-marketplace-listing",
+    "./skills/geo-ai-shopping-visibility",
+    "./skills/cart-checkout-recovery",
+    "./skills/post-purchase-retention-flows",
+    "./skills/bundle-offer-pricing-architect",
+    "./skills/short-form-reels-tiktok",
+    "./skills/ugc-creator-briefs",
+    "./skills/content-repurposing-engine",
+    "./skills/whatsapp-sms-commerce",
+    "./skills/social-calendar-campaign-kit",
+    "./skills/storefront-landing-cro",
+    "./skills/email-deliverability-copy-qa",
+    "./skills/ad-policy-ftc-compliance",
+    "./skills/ecommerce-local-profit-math"
+  ],
+  "interface": {
+    "displayName": "MarketPilot",
+    "shortDescription": "Local business & e-commerce marketing skills",
+    "longDescription": "24 modular marketing skills and zero-dependency Python tools for local businesses and e-commerce stores: Google Business Profile, review management, local SEO schema, GEO/AI shopping visibility, product page CRO, cart recovery, Reels/TikTok scripts, WhatsApp/SMS commerce, FTC compliance, and profit math.",
+    "developerName": "Anish Patel",
+    "category": "Marketing",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/anishpatelyaadada/market-pilot",
+    "supportURL": "https://github.com/anishpatelyaadada/market-pilot/issues",
+    "defaultPrompt": [
+      "Optimize my Google Business Profile and draft 4 weekly local posts",
+      "Rewrite my Shopify product page and generate Product + FAQ JSON-LD schema",
+      "Build a 3-email + 2-SMS abandoned cart recovery sequence with profit math"
+    ],
+    "brandColor": "#0f172a",
+    "logo": "./docs/assets/icon.svg"
+  }
+}

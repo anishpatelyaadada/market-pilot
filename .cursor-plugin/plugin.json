@@ -1,0 +1,28 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "market-pilot",
+  "displayName": "MarketPilot",
+  "description": "24 specialized AI marketing skills and Python tools for local businesses and e-commerce stores.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Anish Patel"
+  },
+  "publisher": "anishpatelyaadada",
+  "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+  "repository": "https://github.com/anishpatelyaadada/market-pilot",
+  "license": "MIT",
+  "logo": "docs/assets/icon.svg",
+  "category": "marketing",
+  "keywords": [
+    "marketing",
+    "local-business",
+    "ecommerce",
+    "shopify",
+    "google-business-profile",
+    "geo",
+    "copywriting",
+    "cro"
+  ],
+  "tags": ["marketing", "local-business", "ecommerce", "seo", "copywriting"],
+  "skills": "./skills/"
+}

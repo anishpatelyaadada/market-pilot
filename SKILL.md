@@ -1,98 +1,75 @@
 ---
 name: market-pilot
 description: >-
-  End-to-end business marketing skill for brand positioning, campaign planning,
-  multi-channel copywriting, and content calendars. Use when planning campaigns,
-  defining brand voice or audiences, writing social posts, short-form scripts,
-  emails, ads, or landing pages, repurposing content, or reviewing drafts for
-  brand consistency.
+  End-to-end business marketing skill suite for local businesses and e-commerce
+  stores covering brand voice, Google Business Profile, local SEO schema, GEO/AI
+  shopping visibility, product pages, cart recovery, Reels/TikTok scripts,
+  WhatsApp/SMS commerce, compliance, and profit math. Use when planning or
+  executing local or e-commerce marketing campaigns.
 license: MIT
 compatibility: >-
-  Works with Claude, ChatGPT, Gemini, and any Agent Skills (SKILL.md) compatible
-  client. No external tools or runtime dependencies required.
+  Works with Claude, ChatGPT, Gemini, Codex, Cursor, and Antigravity. Includes
+  24 modular skills under skills/ and optional zero-dependency Python 3 tools.
 metadata:
   author: anishpatelyaadada
-  version: "1.0.0"
+  version: "2.0.0"
   category: marketing
 ---
 
-# MarketPilot
+# MarketPilot — Local Business & E-Commerce Marketing Suite
 
-MarketPilot turns business goals and brand context into structured campaigns, channel-native marketing copy, content calendars, and QA-verified drafts.
+MarketPilot is a 24-skill modular marketing system built specifically for **local businesses** (brick-and-mortar shops, restaurants, clinics, salons, home services) and **e-commerce stores** (Shopify, WooCommerce, Amazon, DTC brands).
 
 ## Core Operating Rules
 
-1. **Ground in brand context first.** Never write generic marketing fluff. Before drafting, check for an existing brand profile or ask for the minimum required inputs.
-2. **Write natively for each channel.** Never copy-paste identical text across platforms. Respect each platform's hook structure, character limits, formatting, and CTA norms.
-3. **Be specific and verifiable.** Never invent customer metrics, testimonials, ratings, prices, discounts, or compliance claims. Insert clear placeholders such as `[Insert verified stat]` or `[Insert offer deadline]` whenever proof is missing.
-4. **Eliminate generic AI clichés.** Avoid filler phrases such as "in today's fast-paced world", "unlock your potential", "elevate your brand", "game-changer", "seamless solution", or "delve into". Lead with concrete outcomes, mechanisms, and audience pain points.
-5. **One asset, one primary CTA.** Give every post, email, ad, or landing page a single clear next step.
+1. **Ground in brand context first.** Never write generic marketing fluff. Start with [brand-voice-dna](./skills/brand-voice-dna/SKILL.md) or ask up to 5 concise intake questions before drafting.
+2. **Route to the specialist skill.** Pick the exact specialist skill below rather than using generic advice.
+3. **Run the bundled Python scripts when precision matters.** Use the zero-dependency Python utilities for character limits, JSON-LD schemas, `llms.txt`, email spam audits, CSV calendars, UTMs, and ROAS/A-B math.
+4. **Never fabricate proof or violate compliance.** Use `[Insert verified ...]` placeholders whenever metrics, reviews, or offers are missing.
 
 ---
 
-## Step 1: Collect Brand & Task Context
+## Specialist Skill Router (24 Skills)
 
-Check whether the user already supplied brand guidelines or a completed brand profile. If key context is missing, ask up to **5 concise intake questions** before generating final assets:
+### Foundation & Brand Intelligence
+- [brand-voice-dna](./skills/brand-voice-dna/SKILL.md) — Brand voice guide, ICP avatar, proof bank, anti-cliché rules
+- [customer-review-voc-miner](./skills/customer-review-voc-miner/SKILL.md) — Extract copy hooks & objections from raw reviews
+- [competitor-store-audit](./skills/competitor-store-audit/SKILL.md) — Local & e-commerce competitor teardown & counter-plays
 
-1. **Business & Offer:** What do you sell, and what is the core outcome or differentiator?
-2. **Target Audience (ICP):** Who is the ideal buyer, and what problem are they trying to solve right now?
-3. **Goal & CTA:** What action should the reader take (book a demo, join waitlist, buy, reply, download, follow)?
-4. **Channels:** Which platforms or formats do you need?
-5. **Voice & Constraints:** What tone fits your brand (e.g., direct, warm, technical, playful), and are there any words, claims, or topics to avoid?
+### Local Business & Map-Pack Growth
+- [google-business-profile](./skills/google-business-profile/SKILL.md) — GBP categories, 750-char description, services, posts, Q&As
+- [review-reputation-manager](./skills/review-reputation-manager/SKILL.md) — 1–5 star replies, de-escalation & compliant review asks
+- [local-seo-pages-schema](./skills/local-seo-pages-schema/SKILL.md) — Service-area pages + `LocalBusiness`/`FAQPage` JSON-LD (`Python`)
+- [local-promo-event-campaigns](./skills/local-promo-event-campaigns/SKILL.md) — Margin-safe promos, flyers, Nextdoor & partner pitches
+- [appointment-booking-followups](./skills/appointment-booking-followups/SKILL.md) — Missed-call text-back, quote follow-ups & no-show reminders
+- [hyperlocal-paid-ads](./skills/hyperlocal-paid-ads/SKILL.md) — Geo-targeted Meta/Google RSA/Nextdoor ads + copy linter (`Python`)
 
-If the user asks for speed ("just draft it now") or gives partial details, proceed immediately using sensible assumptions and list them briefly under **Assumptions** at the top so the user can adjust them in one reply.
+### E-Commerce & AI Shopping Visibility (GEO)
+- [ecommerce-pdp-optimizer](./skills/ecommerce-pdp-optimizer/SKILL.md) — High-converting PDPs + `Product`/`Offer`/`FAQ` JSON-LD (`Python`)
+- [amazon-marketplace-listing](./skills/amazon-marketplace-listing/SKILL.md) — Amazon/Etsy/Walmart titles, bullets & 249-byte backend terms (`Python`)
+- [geo-ai-shopping-visibility](./skills/geo-ai-shopping-visibility/SKILL.md) — ChatGPT/Gemini/Perplexity citation optimization + `llms.txt` (`Python`)
+- [cart-checkout-recovery](./skills/cart-checkout-recovery/SKILL.md) — Margin-smart abandoned checkout & browse flows
+- [post-purchase-retention-flows](./skills/post-purchase-retention-flows/SKILL.md) — Anti-remorse, reviews, replenishment & win-back flows
+- [bundle-offer-pricing-architect](./skills/bundle-offer-pricing-architect/SKILL.md) — AOV bundles, shipping thresholds, GWPs & BFCM promos
 
----
+### Short-Form Video, Social, UGC & Messaging
+- [short-form-reels-tiktok](./skills/short-form-reels-tiktok/SKILL.md) — 20–45s Reels, TikTok & Shorts storyboards + 3 hook tests
+- [ugc-creator-briefs](./skills/ugc-creator-briefs/SKILL.md) — Creator outreach, shot lists, 3-hook briefs & usage rights
+- [content-repurposing-engine](./skills/content-repurposing-engine/SKILL.md) — 1 pillar asset → 8 channel-native deliverables
+- [whatsapp-sms-commerce](./skills/whatsapp-sms-commerce/SKILL.md) — Compliant WhatsApp Business & SMS drops and DM scripts
+- [social-calendar-campaign-kit](./skills/social-calendar-campaign-kit/SKILL.md) — 30-day calendar CSV/Markdown exporter & launch kit (`Python`)
 
-## Step 2: Route to the Right Workflow
-
-Load only the reference files and templates needed for the current request:
-
-| User Request | Load These Files | Deliverable |
-| :--- | :--- | :--- |
-| Define brand voice, ICP, or positioning | [Brand Profile Template](./references/brand-profile-template.md) | Completed 1-page Brand Profile |
-| Plan a campaign or promotion | [Campaign Brief](./assets/templates/campaign-brief.md), [Copywriting Frameworks](./references/copywriting-frameworks.md) | Structured Campaign Brief + messaging angles |
-| Plan a product or offer launch | [Launch Playbook](./assets/templates/launch-playbook.md), [Campaign Brief](./assets/templates/campaign-brief.md) | 3-phase launch plan + asset checklist |
-| Write social, video, ad, or landing page copy | [Channel Playbooks](./references/channel-playbooks.md), [Copywriting Frameworks](./references/copywriting-frameworks.md) | Channel-native copy variations + hooks + CTAs |
-| Build a weekly or monthly content calendar | [Content Calendar](./assets/templates/content-calendar.md), [Channel Playbooks](./references/channel-playbooks.md) | Balanced multi-channel schedule by content pillar |
-| Write an email sequence | [Email Sequence Templates](./assets/templates/email-sequence.md), [Copywriting Frameworks](./references/copywriting-frameworks.md) | Sequenced emails with subjects, previews, bodies & CTAs |
-| Repurpose one idea across channels | [Copywriting Frameworks](./references/copywriting-frameworks.md), [Channel Playbooks](./references/channel-playbooks.md) | 1-to-many adapted assets per platform |
-| Review, audit, or polish existing drafts | [Pre-Publish QA Checklist](./references/qa-checklist.md) | Scored critique + prioritized fixes + revised draft |
-
----
-
-## Step 3: Execute the Workflow
-
-### A. Strategy & Planning Tasks (Brand, Campaign, Launch, Calendar)
-- Start with the **objective, target segment, and measurable KPI** before listing tactics.
-- Propose **2–3 distinct messaging angles** (for example: pain relief, speed/outcome, or credibility/proof) and recommend the strongest one with a brief reason.
-- Keep plans actionable: include owners/placeholders, sequencing, and exact asset deliverables rather than vague advice.
-
-### B. Copywriting & Content Tasks (Social, Video, Email, Ads, Landing Pages)
-- Select the framework that best fits the audience awareness stage (see [Copywriting Frameworks](./references/copywriting-frameworks.md)).
-- Follow the target platform's length, visual, and formatting specs (see [Channel Playbooks](./references/channel-playbooks.md)).
-- When writing hooks, headlines, or subject lines, provide **3 distinct options** (e.g., Curiosity, Direct Benefit, Contrarian/Pain) so the user can A/B test.
-- Format deliverables so they are immediately copy-pasteable—label each section clearly (`Hook`, `Body`, `CTA`, `Visual Note`, `Hashtags`, etc.).
-
-### C. Repurposing Tasks
-- Extract the core thesis, strongest proof point, and sharpest contrarian or practical takeaway from the source material.
-- Rebuild each derivative asset from scratch for the destination platform instead of simply shortening the original text.
-
-### D. Draft Review & QA Tasks
-- Evaluate against every dimension in [Pre-Publish QA Checklist](./references/qa-checklist.md).
-- Point out concrete weaknesses (weak hook, vague benefit, buried CTA, unverified claim, platform limit overflow) and provide a **ready-to-publish rewritten version**.
+### Conversion, Compliance & Profit Math
+- [storefront-landing-cro](./skills/storefront-landing-cro/SKILL.md) — 7-point mobile CRO audit & rewritten hero
+- [email-deliverability-copy-qa](./skills/email-deliverability-copy-qa/SKILL.md) — Email copywriter + spam/length auditor (`Python`)
+- [ad-policy-ftc-compliance](./skills/ad-policy-ftc-compliance/SKILL.md) — Meta/Google/TikTok ad policy, FTC, TCPA & AI disclosure audit
+- [ecommerce-local-profit-math](./skills/ecommerce-local-profit-math/SKILL.md) — Break-even ROAS, local lead ROI, A/B math & UTM builder (`Python`)
 
 ---
 
-## Step 4: Pre-Publish Verification
-
-Before delivering final marketing assets, run a quick internal check against [Pre-Publish QA Checklist](./references/qa-checklist.md):
-
-- [ ] **Brand fit:** Tone, vocabulary, and positioning match the business (no banned clichés).
-- [ ] **Hook strength:** First line, subject line, or 0–3s opening earns attention immediately.
-- [ ] **Audience clarity:** Speaks to a specific reader's problem and desired outcome.
-- [ ] **Channel fit:** Respects platform character limits, line breaks, and native style.
-- [ ] **Single clear CTA:** Next step is unmistakable and friction-free.
-- [ ] **Truthfulness:** Zero fabricated metrics, testimonials, or unverified claims.
-
-End each response with **1–2 high-leverage next steps** (for example: turning a campaign brief into Week 1 posts, adapting a winning post into an email + short-form script, or running an A/B hook variation).
+## Shared Master Templates & References
+- [Brand Profile Template](./references/brand-profile-template.md)
+- [Channel Playbooks](./references/channel-playbooks.md)
+- [Copywriting Frameworks](./references/copywriting-frameworks.md)
+- [Pre-Publish QA Checklist](./references/qa-checklist.md)
+- [Campaign Brief](./assets/templates/campaign-brief.md) · [Content Calendar](./assets/templates/content-calendar.md) · [Email Sequences](./assets/templates/email-sequence.md) · [Launch Playbook](./assets/templates/launch-playbook.md)
