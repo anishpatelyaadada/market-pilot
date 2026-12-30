@@ -1,18 +1,18 @@
 ---
 name: mp-whatsapp-sms-commerce
 description: >-
-  Writes opt-in compliant WhatsApp Business and SMS commerce flows for local
-  businesses and e-commerce stores: VIP drops, back-in-stock alerts, order and
-  booking updates, conversational DM sales scripts, and win-back texts. Use
-  when driving direct-response revenue over SMS or WhatsApp.
+  Writes opt-in compliant WhatsApp Business and SMS campaigns for any business:
+  VIP drops, back-in-stock alerts, appointment and order updates, event
+  reminders, conversational DM sales scripts, and win-back texts. Use when
+  driving direct-response engagement over SMS or WhatsApp.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: social-video
-  vertical: both
+  vertical: universal
 ---
 
 # WhatsApp Business & SMS Commerce Flows

@@ -212,7 +212,7 @@ def main() -> int:
     if args.write_manifest:
         manifest = {
             "source": "anishpatelyaadada/market-pilot",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "total_skills": len(manifest_skills),
             "skills": manifest_skills,
         }

@@ -1,18 +1,18 @@
 ---
 name: mp-competitor-store-audit
 description: >-
-  Audits local business competitors (Google Business Profile, offers, reviews,
-  booking friction) or rival e-commerce stores (PDPs, bundles, shipping/returns,
-  ad angles) to uncover clear positioning gaps and quick-win counter-campaigns.
+  Audits competitors for any business—local shops, e-commerce stores, B2B
+  startups, or enterprise firms—covering positioning, pricing, offers, reviews,
+  and acquisition angles to uncover whitespace and quick-win counter-campaigns.
   Use when benchmarking competitors or differentiating an offer.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: foundation
-  vertical: both
+  vertical: universal
 ---
 
 # Competitor Store & Local Business Audit

@@ -1,174 +1,216 @@
 {
   "source": "anishpatelyaadada/market-pilot",
-  "version": "2.0.0",
-  "total_skills": 24,
+  "version": "2.1.0",
+  "total_skills": 30,
   "skills": {
     "mp-ad-policy-ftc-compliance": {
-      "hash": "b6f5c50fb681ae1b",
+      "hash": "d9bd6c7a37e4c5a5",
       "files": 1,
       "category": "conversion-ops",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-amazon-marketplace-listing": {
-      "hash": "fcc7050abfc10598",
+      "hash": "5b4d1a18aafa586c",
       "files": 2,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": true
     },
     "mp-appointment-booking-followups": {
-      "hash": "31a0e49f1e4adc18",
+      "hash": "499bb999f1edb7a2",
       "files": 1,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": false
     },
+    "mp-b2b-linkedin-demand-gen": {
+      "hash": "b9976fa1152ae984",
+      "files": 1,
+      "category": "b2b-enterprise",
+      "vertical": "b2b",
+      "has_scripts": false
+    },
     "mp-brand-voice-dna": {
-      "hash": "3c843d366a1146ff",
+      "hash": "48cd0fcd3187611e",
       "files": 1,
       "category": "foundation",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-bundle-offer-pricing-architect": {
-      "hash": "fb33e8d1960b4666",
+      "hash": "b1016be0aa5fa2ca",
       "files": 1,
       "category": "ecommerce",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-cart-checkout-recovery": {
-      "hash": "c0e3e5a7c0a36bbe",
+      "hash": "e57ab9ad5797b95b",
       "files": 1,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": false
     },
+    "mp-case-study-proposal-writer": {
+      "hash": "0560b62e2808a2d2",
+      "files": 1,
+      "category": "b2b-enterprise",
+      "vertical": "universal",
+      "has_scripts": false
+    },
+    "mp-cold-outreach-prospecting": {
+      "hash": "9549b216db24e564",
+      "files": 1,
+      "category": "b2b-enterprise",
+      "vertical": "b2b",
+      "has_scripts": false
+    },
     "mp-competitor-store-audit": {
-      "hash": "a457371d25807644",
+      "hash": "20156f60e4c9b6a8",
       "files": 1,
       "category": "foundation",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-content-repurposing-engine": {
-      "hash": "a875323343e1b3e0",
+      "hash": "4a82b08b6bd2e516",
       "files": 1,
       "category": "social-video",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-customer-review-voc-miner": {
-      "hash": "dac02e5b7956d30f",
+      "hash": "d7938b33845253dd",
       "files": 1,
       "category": "foundation",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-ecommerce-local-profit-math": {
-      "hash": "54884ad4cb6e6c34",
+      "hash": "7c508e13e72e2bba",
       "files": 3,
       "category": "conversion-ops",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": true
     },
     "mp-ecommerce-pdp-optimizer": {
-      "hash": "131890b90a91a6d3",
+      "hash": "b509cc30e4430230",
       "files": 2,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": true
     },
     "mp-email-deliverability-copy-qa": {
-      "hash": "7b64325fb2012ba2",
+      "hash": "dfbbdf54522c2a44",
       "files": 2,
       "category": "conversion-ops",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": true
     },
+    "mp-executive-roi-reporter": {
+      "hash": "83212eef7d172455",
+      "files": 1,
+      "category": "conversion-ops",
+      "vertical": "universal",
+      "has_scripts": false
+    },
     "mp-geo-ai-shopping-visibility": {
-      "hash": "77acbb211cf4aa78",
+      "hash": "5fa58c9fe5161114",
       "files": 2,
       "category": "ecommerce",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": true
     },
     "mp-google-business-profile": {
-      "hash": "e8de32b88d865081",
+      "hash": "fa567c1f2cb7730c",
       "files": 1,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": false
     },
     "mp-hyperlocal-paid-ads": {
-      "hash": "ab9966d8506fddfb",
+      "hash": "67b52430623bc6b4",
       "files": 2,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": true
     },
     "mp-local-promo-event-campaigns": {
-      "hash": "32eaf465f7cfd166",
+      "hash": "4d9aef20e5251ee1",
       "files": 1,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": false
     },
     "mp-local-seo-pages-schema": {
-      "hash": "503309de5a7f988f",
+      "hash": "1393a2d5d85701c4",
       "files": 2,
       "category": "local-business",
       "vertical": "local",
       "has_scripts": true
     },
     "mp-post-purchase-retention-flows": {
-      "hash": "69e525ac82abd979",
+      "hash": "132af73f866cb1d8",
       "files": 1,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": false
     },
+    "mp-pr-press-podcast-pitch": {
+      "hash": "af5cc106af92ee6e",
+      "files": 1,
+      "category": "b2b-enterprise",
+      "vertical": "universal",
+      "has_scripts": false
+    },
     "mp-review-reputation-manager": {
-      "hash": "01a3fd0193f09d6a",
+      "hash": "8730c0d34fa09848",
       "files": 1,
       "category": "local-business",
-      "vertical": "both",
+      "vertical": "universal",
+      "has_scripts": false
+    },
+    "mp-seo-content-strategy": {
+      "hash": "86b982793246260d",
+      "files": 1,
+      "category": "conversion-ops",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-short-form-reels-tiktok": {
-      "hash": "415a6b7be1ef082f",
+      "hash": "cc62afb56a3cd161",
       "files": 1,
       "category": "social-video",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-social-calendar-campaign-kit": {
-      "hash": "90f69a9d0209e258",
+      "hash": "7c7eda886588b12f",
       "files": 2,
       "category": "social-video",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": true
     },
     "mp-storefront-landing-cro": {
-      "hash": "a4d80f65e1d5303b",
+      "hash": "e43ee2710196e6f9",
       "files": 1,
       "category": "conversion-ops",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-ugc-creator-briefs": {
-      "hash": "773e0cb48717e8f5",
+      "hash": "e87a3225ec1fc5c9",
       "files": 1,
       "category": "social-video",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     },
     "mp-whatsapp-sms-commerce": {
-      "hash": "dcc8e523ba4d5b67",
+      "hash": "2d3974be98526c61",
       "files": 1,
       "category": "social-video",
-      "vertical": "both",
+      "vertical": "universal",
       "has_scripts": false
     }
   }

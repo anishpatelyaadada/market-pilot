@@ -11,7 +11,7 @@ compatibility: >-
   Optional Python 3 for scripts/copy_linter.py (zero external dependencies).
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: local-business
   vertical: local
 ---

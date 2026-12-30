@@ -1,7 +1,7 @@
 {
   "name": "market-pilot",
-  "description": "24 specialized AI marketing skills and Python utilities for local businesses and e-commerce stores.",
-  "version": "2.0.0",
+  "description": "30 modular AI marketing skills + zero-dependency MCP servers and Python tools for any business—from mom-and-pop shops to enterprise firms.",
+  "version": "2.1.0",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
@@ -12,12 +12,13 @@
   "keywords": [
     "market-pilot",
     "marketing",
+    "small-business",
+    "enterprise",
+    "b2b",
     "local-business",
     "ecommerce",
-    "shopify",
-    "amazon",
-    "google-business-profile",
     "geo",
-    "agent-skills"
+    "agent-skills",
+    "mcp"
   ]
 }

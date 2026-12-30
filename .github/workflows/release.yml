@@ -44,6 +44,6 @@ jobs:
               dist/market-pilot-all.zip \
               dist/market-pilot-router.zip \
               dist/zips/*.zip \
-              --title "MarketPilot $TAG_NAME — 24 Local Business & E-Commerce AI Skills" \
+              --title "MarketPilot $TAG_NAME — 30 Universal AI Marketing Skills + MCP Server" \
               --generate-notes
           fi

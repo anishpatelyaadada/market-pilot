@@ -2,18 +2,18 @@
 name: mp-social-calendar-campaign-kit
 description: >-
   Creates 30-day multi-channel content calendars, 1-page campaign briefs, and
-  3-phase product or seasonal launch playbooks for local businesses and
-  e-commerce stores, including a bundled Python CSV and Markdown calendar
-  exporter. Use when planning monthly content or seasonal campaigns.
+  3-phase launch playbooks for any business (local, e-commerce, B2B, or
+  enterprise), including a bundled Python CSV and Markdown calendar exporter.
+  Use when planning monthly content or seasonal campaigns.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
   Optional Python 3 for scripts/calendar_export.py (zero external dependencies).
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: social-video
-  vertical: both
+  vertical: universal
 ---
 
 # Social Calendar & Campaign Launch Kit
@@ -49,3 +49,7 @@ python3 ./scripts/calendar_export.py \
 ```
 
 Pass `--format csv --out calendar.csv` to export a spreadsheet file directly.
+
+## Guardrails
+- Never schedule unrealistic posting volumes for a solo/mom-and-pop team—match cadence strictly to the user's real weekly bandwidth.
+- Never invent holiday deadlines, fake discounts, or unverified customer proof inside calendar hooks.

@@ -1,18 +1,18 @@
 ---
 name: mp-bundle-offer-pricing-architect
 description: >-
-  Designs margin-safe e-commerce and local business offers, product bundles,
-  tiered free-shipping thresholds, gift guides, and seasonal/BFCM promotions to
-  lift Average Order Value (AOV) without destroying profit margins. Use when
-  structuring promotions, bundles, or pricing tiers.
+  Designs margin-safe offers, Good/Better/Best pricing tiers, product or service
+  bundles, free-shipping thresholds, and seasonal promotions to lift deal size
+  or AOV without eroding profit margins for any business. Use when structuring
+  promotions, bundles, or pricing tiers.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: ecommerce
-  vertical: both
+  vertical: universal
 ---
 
 # Bundle, Offer & Pricing Architect

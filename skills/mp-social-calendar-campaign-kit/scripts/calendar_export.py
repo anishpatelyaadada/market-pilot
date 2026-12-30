@@ -23,9 +23,29 @@ ECOM_TEMPLATE = [
     ("Fri", "SMS / WhatsApp + Shorts", "Offer", "VIP Bundle Drop", "Bundle / free-shipping threshold spotlight ({theme})", "Shop Bundle"),
 ]
 
+B2B_TEMPLATE = [
+    ("Mon", "LinkedIn", "Educate", "Framework Text Post", "Tactical teardown or costly mistake tied to {theme}", "Comment / Save"),
+    ("Tue", "Email Newsletter", "Proof", "Mini Case Study", "How a client solved {theme} with concrete steps", "Book Walkthrough"),
+    ("Thu", "LinkedIn + YouTube Shorts", "Story", "PDF Carousel / 45s Clip", "Executive POV or behind-the-scenes process ({theme})", "Download Guide"),
+    ("Fri", "Email / LinkedIn DM", "Offer", "Direct Lead Magnet", "Free audit, template, or briefing for {theme}", "Request Access"),
+]
+
+UNIVERSAL_TEMPLATE = [
+    ("Mon", "Primary Social Channel", "Educate", "How-To / Checklist", "Solve the #1 customer question around {theme}", "Save / Share"),
+    ("Tue", "Short-Form Video", "Proof", "30-45s Demo or Result", "Real customer win or visual proof ({theme})", "Visit Link"),
+    ("Thu", "Email Newsletter", "Story", "Behind-the-Scenes / POV", "Practical lesson + honest takeaway on {theme}", "Reply / Read"),
+    ("Fri", "Primary Social + Direct", "Offer", "Clear Value Offer", "Direct pitch with risk reversal for {theme}", "Get Started"),
+]
+
 
 def build_rows(vertical: str, start_date: dt.date, days: int, theme: str) -> list[dict[str, str]]:
-    template = LOCAL_TEMPLATE if vertical == "local" else ECOM_TEMPLATE
+    templates = {
+        "local": LOCAL_TEMPLATE,
+        "ecommerce": ECOM_TEMPLATE,
+        "b2b": B2B_TEMPLATE,
+        "universal": UNIVERSAL_TEMPLATE,
+    }
+    template = templates[vertical]
     day_lookup = {item[0]: item for item in template}
     rows: list[dict[str, str]] = []
     for offset in range(days):
@@ -70,7 +90,7 @@ def to_csv(rows: list[dict[str, str]]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Export a structured local/e-commerce content calendar.")
-    parser.add_argument("--vertical", required=True, choices=["local", "ecommerce"])
+    parser.add_argument("--vertical", default="universal", choices=["universal", "local", "ecommerce", "b2b"])
     parser.add_argument("--start-date", required=True, help="Start date in YYYY-MM-DD format")
     parser.add_argument("--days", type=int, default=30, help="Number of days to schedule (default: 30)")
     parser.add_argument("--theme", default="Monthly Growth Campaign", help="Campaign theme or hero offer")

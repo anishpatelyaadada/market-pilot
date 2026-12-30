@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "market-pilot",
-  "description": "24 specialized AI marketing skills and Python tools for local businesses and e-commerce stores. Works with Claude, ChatGPT, Gemini, Codex, Cursor, and Antigravity.",
-  "version": "2.0.0",
+  "description": "30 modular AI marketing skills + zero-dependency MCP servers and Python tools for any business—from mom-and-pop shops to e-commerce brands, B2B teams, and enterprise firms.",
+  "version": "2.1.0",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
@@ -12,14 +12,15 @@
   "license": "MIT",
   "keywords": [
     "marketing",
+    "business",
+    "small-business",
+    "enterprise",
+    "b2b",
     "local-business",
     "ecommerce",
-    "shopify",
-    "google-business-profile",
-    "local-seo",
     "geo",
-    "aeo",
     "copywriting",
-    "agent-skills"
+    "agent-skills",
+    "mcp"
   ]
 }

@@ -23,7 +23,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
-SERVER_INFO = {"name": "market-pilot", "version": "2.0.0"}
+SERVER_INFO = {"name": "market-pilot", "version": "2.1.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -67,13 +67,13 @@ def run_py_script(rel_script: str, cli_args: list[str]) -> tuple[int, str]:
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "mp_list_skills",
-        "description": "List all 24 MarketPilot (mp-*) marketing skills for local businesses and e-commerce stores.",
+        "description": "List all 30 MarketPilot (mp-*) marketing skills for any business (mom-and-pop, local, e-commerce, B2B, or enterprise).",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "vertical": {
                     "type": "string",
-                    "enum": ["all", "local", "ecommerce"],
+                    "enum": ["all", "universal", "local", "ecommerce", "b2b"],
                     "description": "Optional business focus filter.",
                 }
             },
@@ -259,13 +259,30 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {
-        "name": "mp_export_calendar",
-        "description": "Generate a 30-day local business or e-commerce content calendar in Markdown or CSV.",
+        "name": "mp_calc_b2b_funnel",
+        "description": "Calculate B2B, agency, or enterprise CAC, LTV, LTV:CAC ratio, payback months, and first-year pipeline ROAS.",
         "inputSchema": {
             "type": "object",
-            "required": ["vertical", "start_date"],
+            "required": ["spend", "leads", "acv"],
             "properties": {
-                "vertical": {"type": "string", "enum": ["local", "ecommerce"]},
+                "spend": {"type": "number"},
+                "leads": {"type": "integer"},
+                "acv": {"type": "number"},
+                "mql_rate_pct": {"type": "number", "default": 30},
+                "close_rate_pct": {"type": "number", "default": 20},
+                "gross_margin_pct": {"type": "number", "default": 75},
+                "retention_months": {"type": "number", "default": 24},
+            },
+        },
+    },
+    {
+        "name": "mp_export_calendar",
+        "description": "Generate a 30-day universal, local, e-commerce, or B2B content calendar in Markdown or CSV.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["start_date"],
+            "properties": {
+                "vertical": {"type": "string", "enum": ["universal", "local", "ecommerce", "b2b"], "default": "universal"},
                 "start_date": {"type": "string", "description": "YYYY-MM-DD"},
                 "days": {"type": "integer", "default": 30},
                 "theme": {"type": "string", "default": "Monthly Growth Campaign"},
@@ -287,7 +304,7 @@ def call_tool(name: str, args: dict[str, Any], skills: dict[str, dict[str, Any]]
                 "description": s["description"],
             }
             for s in skills.values()
-            if v == "all" or s["vertical"] in (v, "both")
+            if v == "all" or s["vertical"] in (v, "both", "universal")
         ]
         return {"content": [{"type": "text", "text": json.dumps(items, indent=2)}]}
 
@@ -419,9 +436,23 @@ def call_tool(name: str, args: dict[str, Any], skills: dict[str, dict[str, Any]]
         code, out = run_py_script("skills/mp-ecommerce-local-profit-math/scripts/utm_builder.py", cli)
         return {"isError": code != 0, "content": [{"type": "text", "text": out}]}
 
+    if name == "mp_calc_b2b_funnel":
+        cli = [
+            "b2b-funnel",
+            "--spend", str(args["spend"]),
+            "--leads", str(args["leads"]),
+            "--acv", str(args["acv"]),
+            "--mql-rate-pct", str(args.get("mql_rate_pct", 30)),
+            "--close-rate-pct", str(args.get("close_rate_pct", 20)),
+            "--gross-margin-pct", str(args.get("gross_margin_pct", 75)),
+            "--retention-months", str(args.get("retention_months", 24)),
+        ]
+        code, out = run_py_script("skills/mp-ecommerce-local-profit-math/scripts/growth_math.py", cli)
+        return {"isError": code != 0, "content": [{"type": "text", "text": out}]}
+
     if name == "mp_export_calendar":
         cli = [
-            "--vertical", str(args["vertical"]),
+            "--vertical", str(args.get("vertical", "universal")),
             "--start-date", str(args["start_date"]),
             "--days", str(args.get("days", 30)),
             "--theme", str(args.get("theme", "Monthly Growth Campaign")),

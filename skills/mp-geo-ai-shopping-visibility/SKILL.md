@@ -1,19 +1,19 @@
 ---
 name: mp-geo-ai-shopping-visibility
 description: >-
-  Optimizes local businesses and e-commerce stores for Generative Engine
-  Optimization (GEO / AEO) so ChatGPT, Gemini, Perplexity, and Google AI
-  Overviews accurately cite and recommend their store or products, including a
-  bundled Python llms.txt generator. Use when improving AI search visibility.
+  Optimizes any business website—local shops, e-commerce stores, B2B firms, or
+  enterprises—for Generative Engine Optimization (GEO / AEO) so ChatGPT,
+  Gemini, Perplexity, and AI Overviews accurately cite and recommend them,
+  including a bundled Python llms.txt generator. Use when improving AI search visibility.
 license: MIT
 compatibility: >-
   Works with Claude, ChatGPT, Gemini, and any Agent Skills compatible client.
   Optional Python 3 for scripts/llms_txt_gen.py (zero external dependencies).
 metadata:
   author: anishpatelyaadada
-  version: "2.0.0"
+  version: "2.1.0"
   category: ecommerce
-  vertical: both
+  vertical: universal
 ---
 
 # GEO & AI Shopping Visibility Optimizer
