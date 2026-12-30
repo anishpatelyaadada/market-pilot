@@ -398,6 +398,16 @@ market-pilot/
 
 ---
 
+## Community & Policies
+
+- **Bugs & Skill Requests:** [GitHub Issues](https://github.com/anishpatelyaadada/market-pilot/issues)
+- **Releases & `.zip` Packs:** [GitHub Releases](https://github.com/anishpatelyaadada/market-pilot/releases)
+- **Contributing Guide:** [CONTRIBUTING.md](./CONTRIBUTING.md)
+- **Code of Conduct:** [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- **Security Policy:** [SECURITY.md](./SECURITY.md)
+
+---
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
