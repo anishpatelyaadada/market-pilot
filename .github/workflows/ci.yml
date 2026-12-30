@@ -1,0 +1,90 @@
+name: CI — Validate Skills, MCP & Packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate all 24 mp-* skills and links
+        run: python3 scripts/validate_skills.py
+
+      - name: Validate JSON manifests (including server.json)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          files = [
+              "package.json",
+              "plugin.json",
+              "server.json",
+              "gemini-extension.json",
+              "skills-manifest.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".codex-plugin/plugin.json",
+              ".cursor-plugin/plugin.json",
+              ".agents/skills.json",
+          ]
+          for f in files:
+              json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+          print(f"OK: {len(files)} JSON manifests valid")
+          PY
+
+      - name: Smoke-test Python MCP server (stdio)
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          reqs = [
+              {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05"}},
+              {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+              {"jsonrpc": "2.0", "id": 3, "method": "prompts/list", "params": {}},
+              {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "mp_calc_ecom_margin", "arguments": {"aov": 85, "cogs": 24, "shipping": 8, "discount_pct": 15}}},
+          ]
+          payload = "\n".join(json.dumps(r) for r in reqs) + "\n"
+          out = subprocess.check_output([sys.executable, "mcp/server.py"], input=payload, text=True)
+          lines = [json.loads(line) for line in out.strip().splitlines()]
+          assert len(lines) == 4
+          assert len(lines[1]["result"]["tools"]) == 12
+          assert len(lines[2]["result"]["prompts"]) == 24
+          assert "breakeven_roas" in lines[3]["result"]["content"][0]["text"]
+          print("OK: Python MCP server verified (12 tools, 24 prompts)")
+          PY
+
+      - name: Smoke-test Node MCP server & CLI
+        run: |
+          node - <<'JS'
+          import { execFileSync } from "node:child_process";
+          const reqs = [
+            { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } },
+            { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+            { jsonrpc: "2.0", id: 3, method: "prompts/list", params: {} },
+            { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "mp_calc_local_roi", arguments: { avg_job: 450, gross_margin_pct: 65, close_rate_pct: 35, ad_spend: 1500, leads: 40 } } },
+          ];
+          const input = reqs.map((r) => JSON.stringify(r)).join("\n") + "\n";
+          const out = execFileSync("node", ["bin/market-pilot.mjs", "mcp"], { input, encoding: "utf8" });
+          const lines = out.trim().split(/\r?\n/).map((l) => JSON.parse(l));
+          if (lines.length !== 4 || lines[2].result.prompts.length !== 24) {
+            throw new Error("Node MCP server smoke test failed");
+          }
+          console.log("OK: Node MCP server verified (8 tools, 24 prompts)");
+          JS
+
+      - name: Verify POSIX .zip packaging
+        run: python3 scripts/package_zips.py

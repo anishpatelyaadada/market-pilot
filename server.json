@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.anishpatelyaadada/market-pilot",
+  "title": "MarketPilot",
+  "description": "24 local business & e-commerce AI marketing skills plus ROAS, local ROI, JSON-LD, llms.txt, copy linter, email audit, and UTM tools.",
+  "repository": {
+    "url": "https://github.com/anishpatelyaadada/market-pilot",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/anishpatelyaadada/market-pilot#connect-via-mcp-one-click--custom-mcp",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/anishpatelyaadada/market-pilot/main/docs/assets/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["128x128"]
+    }
+  ],
+  "version": "2.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "github:anishpatelyaadada/market-pilot",
+      "version": "2.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

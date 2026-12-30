@@ -7,23 +7,29 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-24%20modular-38BDF8?style=flat-square" alt="24 Modular Skills">
-  <img src="https://img.shields.io/badge/focus-Local%20Business%20%26%20E--Commerce-34D399?style=flat-square" alt="Local Business and E-Commerce">
+  <a href="https://skills.sh/anishpatelyaadada/market-pilot"><img src="https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fanishpatelyaadada%2Fmarket-pilot" alt="Skills downloads"></a>
+  <img src="https://img.shields.io/badge/skills-24%20mp--*%20modular-38BDF8?style=flat-square" alt="24 Modular Skills">
+  <img src="https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-34D399?style=flat-square" alt="MCP Ready">
   <img src="https://img.shields.io/badge/works%20with-Claude%20%7C%20ChatGPT%20%7C%20Gemini-818CF8?style=flat-square" alt="Claude ChatGPT Gemini">
-  <img src="https://img.shields.io/badge/python-3.10%2B%20zero--deps-F59E0B?style=flat-square" alt="Python 3 Zero Dependencies">
+  <img src="https://img.shields.io/badge/runtime-Python%203%20%7C%20Node%2018%2B-F59E0B?style=flat-square" alt="Python 3 and Node 18+">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
 </p>
 
-<p align="center"><b>24 open-source AI marketing skills + zero-dependency Python 3 tools built specifically for local businesses and e-commerce stores.</b></p>
+<p align="center"><b>24 open-source AI marketing skills + zero-dependency MCP server &amp; Python 3 tools built specifically for local businesses and e-commerce stores.</b></p>
 
 <p align="center">Install once into <b>Claude</b>, <b>ChatGPT / Codex</b>, <b>Gemini / Antigravity</b>, or <b>Cursor</b>.</p>
 
 <p align="center">
+  <a href="https://github.com/anishpatelyaadada/market-pilot/releases/latest"><img src="docs/assets/btn-download-zip.svg" height="50" alt="Download .zip Pack"></a>&nbsp;&nbsp;
+  <a href="#connect-via-mcp-one-click--custom-mcp"><img src="docs/assets/btn-connect-mcp.svg" height="50" alt="Connect via MCP"></a>
+</p>
+
+<p align="center">
   <a href="#how-to-install-on-each-ai-platform">Install Guide</a> ·
+  <a href="#connect-via-mcp-one-click--custom-mcp">MCP Connect</a> ·
   <a href="#how-to-call-each-skill-mp--prefix">How to Call Skills</a> ·
   <a href="#the-24-skill-catalog">24-Skill Catalog</a> ·
-  <a href="#bundled-python-3-tools">Python Tools</a> ·
-  <a href="#multi-platform-architecture">Platform Setup</a>
+  <a href="#bundled-python-3-tools">Python Tools</a>
 </p>
 
 <p align="center">
@@ -57,7 +63,70 @@ MarketPilot follows the open **Agent Skills (`SKILL.md`)** standard and ships na
 | **Gemini CLI / Antigravity** | `npx skills add` or `python3 scripts/install_local.py --target gemini` | ~15 sec |
 | **Cursor** | `npx skills add` or open repo directly (`.cursor-plugin/plugin.json`) | ~15 sec |
 
-> **First-time `.zip` step (for Web & Desktop apps):** Clone this repo and run `python3 scripts/package_zips.py` to generate 24 ready-to-upload POSIX `.zip` files inside `dist/zips/` (each archive is rooted at `<skill-name>/SKILL.md`, plus `dist/market-pilot-router.zip` for the all-in-one router).
+> **Zero-clone one-command install:** Run `npx -y github:anishpatelyaadada/market-pilot install --target all` (or `--pack local` / `--pack ecommerce`) to install directly without cloning!
+> **One-click `.zip` packs (for Web & Desktop apps):** Download ready-made `.zip` archives directly from **[GitHub Releases](https://github.com/anishpatelyaadada/market-pilot/releases/latest)**, or build them locally with `python3 scripts/package_zips.py`.
+
+---
+
+## Connect via MCP (One-Click & Custom MCP)
+
+MarketPilot ships a **zero-dependency Model Context Protocol (MCP) server** in both **Node.js** (`bin/market-pilot.mjs mcp`) and **Python 3** (`mcp/server.py`), plus an official [`server.json`](./server.json) for the MCP Registry.
+
+Connecting MarketPilot via MCP gives Claude, ChatGPT/Codex, Gemini, Cursor, and Antigravity live access to **all 24 `mp-*` skills (Prompts + Resources)** AND **live deterministic marketing tools** (ROAS/margin calculator, local lead ROI, A/B z-test, copy character linter, email spam auditor, JSON-LD generators, `llms.txt`, UTM builder, and 30-day calendar exporter).
+
+### One-Click & One-Command MCP Setup
+
+| Client | One-Click / One-Command Connection |
+| :--- | :--- |
+| **Cursor (One-Click)** | [![Install MCP Server in Cursor](https://img.shields.io/badge/Cursor-One--Click%20Install%20MCP-0F172A?style=for-the-badge&logo=cursor&logoColor=white)](cursor://anysphere.cursor-deeplink/mcp/install?name=market-pilot&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1YjphbmlzaHBhdGVseWFhZGFkYS9tYXJrZXQtcGlsb3QiLCJtY3AiXX0%3D) |
+| **Claude Code** | `claude mcp add market-pilot -- npx -y github:anishpatelyaadada/market-pilot mcp` |
+| **OpenAI Codex CLI** | `codex mcp add market-pilot -- npx -y github:anishpatelyaadada/market-pilot mcp` |
+| **Gemini CLI** | `gemini mcp add market-pilot npx -y github:anishpatelyaadada/market-pilot mcp` |
+
+### Custom MCP Config JSON (Claude Desktop, Antigravity, Cursor, Windsurf)
+
+Add this block to your `claude_desktop_config.json` or `mcp_config.json` (**no git clone required**):
+
+```json
+{
+  "mcpServers": {
+    "market-pilot": {
+      "command": "npx",
+      "args": ["-y", "github:anishpatelyaadada/market-pilot", "mcp"]
+    }
+  }
+}
+```
+
+Or run the **Python 3 MCP server** from a local clone (exposes all 12 tools including JSON-LD, `llms.txt`, and calendar export):
+
+```json
+{
+  "mcpServers": {
+    "market-pilot": {
+      "command": "python3",
+      "args": ["/absolute/path/to/market-pilot/mcp/server.py"]
+    }
+  }
+}
+```
+
+### Remote Custom MCP Connector (Claude Web / ChatGPT Custom Connectors)
+
+To connect from **Claude.ai** or **ChatGPT Web** (Settings → Connectors → Add Custom MCP), host the built-in Streamable HTTP endpoint anywhere that runs Python 3 (Render, Railway, Fly.io, Cloud Run, or a VPS):
+
+```bash
+python3 mcp/server.py --http --host 0.0.0.0 --port 8787
+# Health check: GET  https://your-domain.com/health
+# MCP endpoint: POST https://your-domain.com/mcp
+```
+
+Then paste `https://your-domain.com/mcp` into Claude or ChatGPT's **Add Custom Connector** dialog.
+
+### Publishing & Automated Releases (Like HyperFrames)
+- **GitHub Releases (`.github/workflows/release.yml`):** Tagging a release (`git tag v2.0.0 && git push --tags`) or triggering the workflow automatically validates all 24 skills, builds all POSIX `.zip` files, and attaches them to the GitHub Release for one-click download.
+- **Official MCP Registry (`.github/workflows/publish-mcp-registry.yml`):** Bumping `version` in [`server.json`](./server.json) on `main` (or running `workflow_dispatch`) publishes `io.github.anishpatelyaadada/market-pilot` via GitHub Actions OIDC.
+- **skills.sh Discovery:** Anyone running `npx skills add anishpatelyaadada/market-pilot` automatically indexes MarketPilot on `skills.sh`.
 
 ---
 
@@ -326,6 +395,16 @@ market-pilot/
 - *"Use `mp-ecommerce-local-profit-math` to check whether a 20%-off BFCM sale on our $75 AOV / $22 COGS kit is profitable."*
 - *"Use `mp-ad-policy-ftc-compliance` to audit these 5 Meta skincare ads before we launch."*
 - *"Use `mp-short-form-reels-tiktok` to write 3 before/after Reels scripts for our mobile auto detailing shop with 3 hook variations."*
+
+---
+
+## Community & Policies
+
+- **Bugs & Skill Requests:** [GitHub Issues](https://github.com/anishpatelyaadada/market-pilot/issues)
+- **Releases & `.zip` Packs:** [GitHub Releases](https://github.com/anishpatelyaadada/market-pilot/releases)
+- **Contributing Guide:** [CONTRIBUTING.md](./CONTRIBUTING.md)
+- **Code of Conduct:** [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- **Security Policy:** [SECURITY.md](./SECURITY.md)
 
 ---
 

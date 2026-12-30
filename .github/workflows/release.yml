@@ -1,0 +1,49 @@
+name: Release — Build & Attach One-Click .zip Skill Packs
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create (e.g. v2.0.0)"
+        required: true
+        default: "v2.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skills
+        run: python3 scripts/validate_skills.py
+
+      - name: Package all POSIX .zip skill archives
+        run: python3 scripts/package_zips.py
+
+      - name: Publish GitHub Release with attached .zip files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" dist/market-pilot-all.zip dist/market-pilot-router.zip dist/zips/*.zip --clobber
+          else
+            gh release create "$TAG_NAME" \
+              dist/market-pilot-all.zip \
+              dist/market-pilot-router.zip \
+              dist/zips/*.zip \
+              --title "MarketPilot $TAG_NAME — 24 Local Business & E-Commerce AI Skills" \
+              --generate-notes
+          fi
