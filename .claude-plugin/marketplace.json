@@ -1,0 +1,91 @@
+{
+  "name": "market-pilot",
+  "description": "24 modular marketing skills and Python utilities for local businesses and e-commerce stores.",
+  "owner": {
+    "name": "Anish Patel",
+    "url": "https://github.com/anishpatelyaadada"
+  },
+  "plugins": [
+    {
+      "name": "market-pilot",
+      "source": "./skills",
+      "description": "Complete 24-skill marketing suite for local businesses and e-commerce stores, including Python schema generators, copy linters, email auditors, and profit/ROAS calculators.",
+      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "category": "marketing",
+      "license": "MIT",
+      "keywords": ["marketing", "local-business", "ecommerce", "shopify", "local-seo", "geo", "agent-skills"],
+      "skills": [
+        "./brand-voice-dna",
+        "./customer-review-voc-miner",
+        "./competitor-store-audit",
+        "./google-business-profile",
+        "./review-reputation-manager",
+        "./local-seo-pages-schema",
+        "./local-promo-event-campaigns",
+        "./appointment-booking-followups",
+        "./hyperlocal-paid-ads",
+        "./ecommerce-pdp-optimizer",
+        "./amazon-marketplace-listing",
+        "./geo-ai-shopping-visibility",
+        "./cart-checkout-recovery",
+        "./post-purchase-retention-flows",
+        "./bundle-offer-pricing-architect",
+        "./short-form-reels-tiktok",
+        "./ugc-creator-briefs",
+        "./content-repurposing-engine",
+        "./whatsapp-sms-commerce",
+        "./social-calendar-campaign-kit",
+        "./storefront-landing-cro",
+        "./email-deliverability-copy-qa",
+        "./ad-policy-ftc-compliance",
+        "./ecommerce-local-profit-math"
+      ]
+    },
+    {
+      "name": "local-business-pack",
+      "source": "./skills",
+      "description": "Focused 12-skill pack for brick-and-mortar shops, restaurants, clinics, salons, and local service businesses.",
+      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "category": "marketing",
+      "license": "MIT",
+      "skills": [
+        "./brand-voice-dna",
+        "./customer-review-voc-miner",
+        "./competitor-store-audit",
+        "./google-business-profile",
+        "./review-reputation-manager",
+        "./local-seo-pages-schema",
+        "./local-promo-event-campaigns",
+        "./appointment-booking-followups",
+        "./hyperlocal-paid-ads",
+        "./geo-ai-shopping-visibility",
+        "./short-form-reels-tiktok",
+        "./whatsapp-sms-commerce"
+      ]
+    },
+    {
+      "name": "ecommerce-pack",
+      "source": "./skills",
+      "description": "Focused 14-skill pack for Shopify, WooCommerce, Amazon, and DTC e-commerce stores.",
+      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "category": "marketing",
+      "license": "MIT",
+      "skills": [
+        "./brand-voice-dna",
+        "./customer-review-voc-miner",
+        "./competitor-store-audit",
+        "./ecommerce-pdp-optimizer",
+        "./amazon-marketplace-listing",
+        "./geo-ai-shopping-visibility",
+        "./cart-checkout-recovery",
+        "./post-purchase-retention-flows",
+        "./bundle-offer-pricing-architect",
+        "./short-form-reels-tiktok",
+        "./ugc-creator-briefs",
+        "./storefront-landing-cro",
+        "./email-deliverability-copy-qa",
+        "./ecommerce-local-profit-math"
+      ]
+    }
+  ]
+}
