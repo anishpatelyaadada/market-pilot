@@ -19,7 +19,7 @@
 <p align="center">Install once into <b>Claude</b>, <b>ChatGPT / Codex</b>, <b>Gemini / Antigravity</b>, or <b>Cursor</b>.</p>
 
 <p align="center">
-  <a href="#quick-install">Quick Install</a> ·
+  <a href="#how-to-install-on-each-ai-platform">Install Guide</a> ·
   <a href="#the-24-skill-catalog">24-Skill Catalog</a> ·
   <a href="#bundled-python-3-tools">Python Tools</a> ·
   <a href="#multi-platform-architecture">Platform Setup</a> ·
@@ -43,57 +43,118 @@ Most open-source AI marketing libraries are built for B2B SaaS startups—leavin
 
 ---
 
-## Quick Install
+## How to Install on Each AI Platform
 
-| Method | Best For | Command / Steps |
+MarketPilot follows the open **Agent Skills (`SKILL.md`)** standard and ships native manifests for every major AI client. Pick your platform below:
+
+| Platform | Best Install Method | Time |
 | :--- | :--- | :--- |
-| **Universal CLI** | Claude Code, Codex, Gemini CLI, Cursor, Antigravity | `npx skills add anishpatelyaadada/market-pilot` |
-| **Single Skill CLI** | Installing just 1 skill | `npx skills add anishpatelyaadada/market-pilot --skill google-business-profile` |
-| **Local Python Installer** | Installing all 24, `--pack local`, or `--pack ecommerce` | `python3 scripts/install_local.py --target all` |
-| **Web / Desktop `.zip`** | Claude.ai, ChatGPT Web/Desktop, Gemini Web/App | `python3 scripts/package_zips.py` → upload any file from `dist/zips/` |
+| **Claude (Web / Desktop)** | Upload `.zip` in **Settings → Customize → Skills** | ~1 min |
+| **Claude Code (CLI)** | `npx skills add` or `python3 scripts/install_local.py --target claude` | ~15 sec |
+| **ChatGPT (Web / Desktop)** | Upload `.zip` in **Skills** (or paste into a **ChatGPT Project**) | ~1 min |
+| **OpenAI Codex (CLI)** | `npx skills add` or `python3 scripts/install_local.py --target codex` | ~15 sec |
+| **Gemini (Web / App)** | Upload `.zip` in **Customize → Skills** (or paste into a **Gem**) | ~1 min |
+| **Gemini CLI / Antigravity** | `npx skills add` or `python3 scripts/install_local.py --target gemini` | ~15 sec |
+| **Cursor** | `npx skills add` or open repo directly (`.cursor-plugin/plugin.json`) | ~15 sec |
 
-### Install by Platform
+> **First-time `.zip` step (for Web & Desktop apps):** Clone this repo and run `python3 scripts/package_zips.py` to generate 24 ready-to-upload POSIX `.zip` files inside `dist/zips/` (each archive is rooted at `<skill-name>/SKILL.md`, plus `dist/market-pilot-router.zip` for the all-in-one router).
 
-<details>
-<summary><b>Claude (Claude.ai, Claude Desktop, Claude Code)</b></summary>
+---
 
-- **Claude Code CLI:**
-  ```bash
-  npx skills add anishpatelyaadada/market-pilot
-  # Or clone & install locally:
-  python3 scripts/install_local.py --target claude --pack all
-  # Focused packs: --pack local | --pack ecommerce
-  ```
-- **Claude.ai / Claude Desktop:** Run `python3 scripts/package_zips.py`, open **Settings → Customize → Skills → Upload**, and select any `.zip` from `dist/zips/` (each archive is POSIX-safe and rooted at `<skill-name>/SKILL.md`).
+### 1. Claude (Claude.ai, Claude Desktop & Claude Code)
 
-</details>
+#### A. Claude.ai & Claude Desktop (No Terminal Required After Packaging)
+1. Generate uploadable archives with `python3 scripts/package_zips.py` (outputs to `dist/zips/<skill-name>.zip`).
+2. In Claude, open **Settings → Capabilities** and make sure **Code execution and file creation** / **Skills** are enabled.
+3. Go to **Settings → Customize → Skills** (or **Plugins / Skills**).
+4. Click **Add / Upload skill** and upload any `.zip` from `dist/zips/` (for example, `dist/zips/google-business-profile.zip` or `dist/zips/ecommerce-pdp-optimizer.zip`).
+5. Toggle the skill **On**. Claude will now load it automatically whenever your prompt matches.
 
-<details>
-<summary><b>ChatGPT & OpenAI Codex</b></summary>
+#### B. Claude Code (CLI)
+Install all 24 skills in one command:
+```bash
+npx skills add anishpatelyaadada/market-pilot
+```
+Or install a single skill:
+```bash
+npx skills add anishpatelyaadada/market-pilot --skill google-business-profile
+```
+Or clone and install into `~/.claude/skills/` by business focus:
+```bash
+git clone https://github.com/anishpatelyaadada/market-pilot.git
+cd market-pilot
+python3 scripts/install_local.py --target claude --pack all        # All 24 skills
+python3 scripts/install_local.py --target claude --pack local      # 16 local-business skills
+python3 scripts/install_local.py --target claude --pack ecommerce  # 18 e-commerce skills
+```
 
-- **Codex CLI:**
-  ```bash
-  npx skills add anishpatelyaadada/market-pilot
-  # Or:
-  python3 scripts/install_local.py --target codex
-  ```
-- **ChatGPT Web / Desktop:** Run `python3 scripts/package_zips.py`, open **Skills → Upload from computer**, and upload any `.zip` from `dist/zips/`. *(For ChatGPT Projects, paste `SKILL.md` into Project Instructions and attach any referenced files.)*
+---
 
-</details>
+### 2. ChatGPT & OpenAI Codex
 
-<details>
-<summary><b>Gemini & Antigravity</b></summary>
+#### A. ChatGPT Web & Desktop (Skills Tab)
+1. Run `python3 scripts/package_zips.py` to create `dist/zips/<skill-name>.zip`.
+2. Open ChatGPT and navigate to **Skills** in the sidebar (or **Settings → Skills**).
+3. Click **Add / Create → Upload from your computer** and select the `.zip` archive (or `SKILL.md`) for the skill you want.
+4. Repeat for any additional skills from `dist/zips/` (or upload `dist/market-pilot-router.zip` as your main marketing router).
 
-- **Gemini CLI / Antigravity:**
-  ```bash
-  npx skills add anishpatelyaadada/market-pilot
-  # Or install into ~/.gemini/skills/ and ~/.agents/skills/:
-  python3 scripts/install_local.py --target gemini
-  python3 scripts/install_local.py --target agents
-  ```
-- **Gemini Web / App:** Run `python3 scripts/package_zips.py`, open **Customize → Skills → Upload**, and select any `.zip` from `dist/zips/`.
+#### B. ChatGPT Projects or Custom GPTs (Fallback for Any Plan)
+If your workspace plan does not show the **Skills** uploader:
+1. Create a new **ChatGPT Project** (e.g., *"My Store Marketing"*) or **Custom GPT**.
+2. Copy the contents of [`SKILL.md`](./SKILL.md) (or any specific `skills/<name>/SKILL.md`) into **Instructions**.
+3. Upload your filled [`references/brand-profile-template.md`](./references/brand-profile-template.md) and any scripts from `skills/<name>/scripts/` into **Project Files** / **Knowledge**.
 
-</details>
+#### C. OpenAI Codex (CLI)
+```bash
+npx skills add anishpatelyaadada/market-pilot
+# Or install directly into ~/.codex/skills/:
+python3 scripts/install_local.py --target codex --pack all
+```
+
+---
+
+### 3. Gemini & Google Antigravity
+
+#### A. Gemini Web & Mobile/Desktop App
+1. Run `python3 scripts/package_zips.py` to generate `dist/zips/<skill-name>.zip`.
+2. In Gemini, open the left sidebar → **Customize → Skills**.
+3. Click **Create / Upload** and select your chosen `.zip` archive from `dist/zips/`.
+4. *(Gem Alternative)*: Create a new **Gem**, paste any `skills/<name>/SKILL.md` into **Instructions**, and attach [`references/brand-profile-template.md`](./references/brand-profile-template.md) as a knowledge file.
+
+#### B. Gemini CLI & Google Antigravity
+MarketPilot includes native [`gemini-extension.json`](./gemini-extension.json), [`GEMINI.md`](./GEMINI.md), and [`.agents/skills.json`](./.agents/skills.json) discovery files:
+```bash
+# Universal CLI
+npx skills add anishpatelyaadada/market-pilot
+
+# Or install locally into ~/.gemini/skills/ and ~/.agents/skills/
+python3 scripts/install_local.py --target gemini --pack all
+python3 scripts/install_local.py --target agents --pack all
+```
+*(If you open this repository directly as a workspace in Antigravity, all 24 skills are discovered automatically via `.agents/skills.json`.)*
+
+---
+
+### 4. Cursor & Other Agent-Skills Clients
+
+MarketPilot ships with [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) and universal [`plugin.json`](./plugin.json):
+```bash
+# Install via universal skills CLI
+npx skills add anishpatelyaadada/market-pilot
+
+# Or install into every supported local agent directory at once (~/.claude, ~/.gemini, ~/.codex, ~/.agents)
+python3 scripts/install_local.py --target all
+```
+
+---
+
+### 5. Verify Your Installation
+
+After installing on any platform, start a new chat and test with a quick prompt:
+> *"Using `brand-voice-dna`, interview me in 5 questions to build a 1-page brand voice profile for my [local business / online store]."*
+
+Or test a Python-powered skill directly:
+> *"Use `ecommerce-local-profit-math` to check if a 15% discount on our $85 AOV / $24 COGS / $8 shipping product is profitable."*
 
 ---
 
