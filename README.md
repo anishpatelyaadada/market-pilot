@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-10B981?style=flat-square" alt="MCP Ready">
   <img src="https://img.shields.io/badge/works%20with-Claude%20%7C%20ChatGPT%20%7C%20Gemini-818CF8?style=flat-square" alt="Claude ChatGPT Gemini">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
+  <a href="https://github.com/sponsors/anishpatelyaadada"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
 </p>
 
 <p align="center"><b>30 open-source AI marketing skills + zero-dependency MCP servers &amp; Python 3 tools built for ANY business—from neighborhood mom-and-pop shops to e-commerce brands, B2B startups, agencies, and enterprise firms.</b></p>
@@ -369,6 +370,7 @@ market-pilot/
 
 ## Community & Policies
 
+- **Sponsor the Project:** [GitHub Sponsors](https://github.com/sponsors/anishpatelyaadada)
 - **Bugs & Skill Requests:** [GitHub Issues](https://github.com/anishpatelyaadada/market-pilot/issues)
 - **Releases & `.zip` Packs:** [GitHub Releases](https://github.com/anishpatelyaadada/market-pilot/releases)
 - **Contributing Guide:** [CONTRIBUTING.md](./CONTRIBUTING.md)
