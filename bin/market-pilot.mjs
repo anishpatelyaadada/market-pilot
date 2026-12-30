@@ -18,46 +18,52 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 const SKILLS_DIR = path.join(ROOT, "skills");
-const SERVER_INFO = { name: "market-pilot", version: "2.0.0" };
+const SERVER_INFO = { name: "market-pilot", version: "2.1.0" };
+
+const UNIVERSAL_CORE = [
+  "mp-brand-voice-dna",
+  "mp-customer-review-voc-miner",
+  "mp-competitor-store-audit",
+  "mp-geo-ai-shopping-visibility",
+  "mp-short-form-reels-tiktok",
+  "mp-content-repurposing-engine",
+  "mp-social-calendar-campaign-kit",
+  "mp-storefront-landing-cro",
+  "mp-email-deliverability-copy-qa",
+  "mp-ad-policy-ftc-compliance",
+  "mp-ecommerce-local-profit-math",
+  "mp-executive-roi-reporter",
+  "mp-seo-content-strategy",
+  "mp-pr-press-podcast-pitch",
+];
 
 const PACKS = {
   local: new Set([
-    "mp-brand-voice-dna",
-    "mp-customer-review-voc-miner",
-    "mp-competitor-store-audit",
+    ...UNIVERSAL_CORE,
     "mp-google-business-profile",
     "mp-review-reputation-manager",
     "mp-local-seo-pages-schema",
     "mp-local-promo-event-campaigns",
     "mp-appointment-booking-followups",
     "mp-hyperlocal-paid-ads",
-    "mp-geo-ai-shopping-visibility",
-    "mp-short-form-reels-tiktok",
     "mp-whatsapp-sms-commerce",
-    "mp-social-calendar-campaign-kit",
-    "mp-storefront-landing-cro",
-    "mp-ad-policy-ftc-compliance",
-    "mp-ecommerce-local-profit-math",
   ]),
   ecommerce: new Set([
-    "mp-brand-voice-dna",
-    "mp-customer-review-voc-miner",
-    "mp-competitor-store-audit",
+    ...UNIVERSAL_CORE,
     "mp-ecommerce-pdp-optimizer",
     "mp-amazon-marketplace-listing",
-    "mp-geo-ai-shopping-visibility",
     "mp-cart-checkout-recovery",
     "mp-post-purchase-retention-flows",
     "mp-bundle-offer-pricing-architect",
-    "mp-short-form-reels-tiktok",
     "mp-ugc-creator-briefs",
-    "mp-content-repurposing-engine",
     "mp-whatsapp-sms-commerce",
-    "mp-social-calendar-campaign-kit",
-    "mp-storefront-landing-cro",
-    "mp-email-deliverability-copy-qa",
-    "mp-ad-policy-ftc-compliance",
-    "mp-ecommerce-local-profit-math",
+  ]),
+  b2b: new Set([
+    ...UNIVERSAL_CORE,
+    "mp-b2b-linkedin-demand-gen",
+    "mp-cold-outreach-prospecting",
+    "mp-case-study-proposal-writer",
+    "mp-bundle-offer-pricing-architect",
   ]),
 };
 
@@ -306,6 +312,28 @@ function calcAbTest({ visitors_a, conversions_a, visitors_b, conversions_b }) {
   };
 }
 
+function calcB2bFunnel({ spend, leads, acv, mql_rate_pct = 30, close_rate_pct = 20, gross_margin_pct = 75, retention_months = 24 }) {
+  const mqls = leads * (mql_rate_pct / 100);
+  const customers = mqls * (close_rate_pct / 100);
+  const cac = customers > 0 ? spend / customers : null;
+  const monthlyGp = (acv / 12) * (gross_margin_pct / 100);
+  const ltv = monthlyGp * retention_months;
+  const ltvCac = cac && cac > 0 ? ltv / cac : null;
+  const payback = cac && monthlyGp > 0 ? cac / monthlyGp : null;
+  const rev = customers * acv;
+  return {
+    leads,
+    expected_qualified_opps: +mqls.toFixed(2),
+    expected_new_customers: +customers.toFixed(2),
+    cac: cac !== null ? +cac.toFixed(2) : "NO_CLOSES",
+    ltv_gross_profit: +ltv.toFixed(2),
+    ltv_to_cac_ratio: ltvCac !== null ? +ltvCac.toFixed(2) : "N/A",
+    cac_payback_months: payback !== null ? +payback.toFixed(1) : "N/A",
+    first_year_revenue: +rev.toFixed(2),
+    first_year_roas: spend > 0 ? +(rev / spend).toFixed(2) : 0,
+  };
+}
+
 function buildUtm({ url, source, medium, campaign, content = "", term = "" }) {
   const norm = (v) => String(v).trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/-{2,}/g, "-").replace(/^-|-$/g, "");
   const u = new URL(url);
@@ -320,8 +348,8 @@ function buildUtm({ url, source, medium, campaign, content = "", term = "" }) {
 const MCP_TOOLS = [
   {
     name: "mp_list_skills",
-    description: "List all 24 MarketPilot (mp-*) marketing skills for local businesses and e-commerce stores.",
-    inputSchema: { type: "object", properties: { vertical: { type: "string", enum: ["all", "local", "ecommerce"] } } },
+    description: "List all 30 MarketPilot (mp-*) marketing skills for any business (mom-and-pop, local, e-commerce, B2B, or enterprise).",
+    inputSchema: { type: "object", properties: { vertical: { type: "string", enum: ["all", "universal", "local", "ecommerce", "b2b"] } } },
   },
   {
     name: "mp_get_skill",
@@ -390,6 +418,23 @@ const MCP_TOOLS = [
     },
   },
   {
+    name: "mp_calc_b2b_funnel",
+    description: "Calculate B2B/agency/enterprise CAC, LTV, LTV:CAC ratio, payback months, and first-year pipeline ROAS.",
+    inputSchema: {
+      type: "object",
+      required: ["spend", "leads", "acv"],
+      properties: {
+        spend: { type: "number" },
+        leads: { type: "integer" },
+        acv: { type: "number" },
+        mql_rate_pct: { type: "number" },
+        close_rate_pct: { type: "number" },
+        gross_margin_pct: { type: "number" },
+        retention_months: { type: "number" },
+      },
+    },
+  },
+  {
     name: "mp_build_utm",
     description: "Build a clean normalized UTM tracking URL for GA4 and Shopify.",
     inputSchema: {
@@ -443,7 +488,7 @@ function serveMcpStdio() {
         if (tname === "mp_list_skills") {
           const v = a.vertical || "all";
           out = [...skills.values()]
-            .filter((s) => v === "all" || s.vertical === v || s.vertical === "both")
+            .filter((s) => v === "all" || s.vertical === v || s.vertical === "both" || s.vertical === "universal")
             .map(({ name, category, vertical, description }) => ({ name, category, vertical, description }));
           return send({ content: [{ type: "text", text: JSON.stringify(out, null, 2) }] });
         }
@@ -459,6 +504,7 @@ function serveMcpStdio() {
         else if (tname === "mp_calc_ecom_margin") out = calcEcomMargin(a);
         else if (tname === "mp_calc_local_roi") out = calcLocalRoi(a);
         else if (tname === "mp_calc_ab_test") out = calcAbTest(a);
+        else if (tname === "mp_calc_b2b_funnel") out = calcB2bFunnel(a);
         else if (tname === "mp_build_utm") return send({ content: [{ type: "text", text: buildUtm(a) }] });
         else return send({ isError: true, content: [{ type: "text", text: `Unknown tool: ${tname}` }] });
         return send({ content: [{ type: "text", text: JSON.stringify(out, null, 2) }] });
@@ -561,10 +607,10 @@ function runInstall(flags) {
     }
   } else if (pack !== "all") {
     const allowed = PACKS[pack];
-    if (!allowed) {
-      console.error(`Invalid --pack: ${pack}. Use all, local, or ecommerce.`);
-      process.exit(1);
-    }
+  if (pack !== "all" && !PACKS[pack]) {
+    console.error(`Invalid --pack: ${pack}. Use all, local, ecommerce, or b2b.`);
+    process.exit(1);
+  }
     selected = selected.filter((s) => allowed.has(s.name));
   }
 

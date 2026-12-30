@@ -1,6 +1,6 @@
 {
   "name": "market-pilot",
-  "description": "24 modular marketing skills and Python utilities for local businesses and e-commerce stores.",
+  "description": "30 modular AI marketing skills and Python tools for any business—from mom-and-pop shops to enterprise firms.",
   "owner": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
@@ -9,11 +9,11 @@
     {
       "name": "market-pilot",
       "source": "./skills",
-      "description": "Complete 24-skill marketing suite for local businesses and e-commerce stores, including Python schema generators, copy linters, email auditors, and profit/ROAS calculators.",
+      "description": "Complete 30-skill universal marketing suite for any business—from solo and mom-and-pop shops to e-commerce brands, B2B startups, agencies, and enterprise firms.",
       "homepage": "https://github.com/anishpatelyaadada/market-pilot",
       "category": "marketing",
       "license": "MIT",
-      "keywords": ["marketing", "local-business", "ecommerce", "shopify", "local-seo", "geo", "agent-skills"],
+      "keywords": ["marketing", "small-business", "enterprise", "b2b", "local-business", "ecommerce", "geo", "agent-skills"],
       "skills": [
         "./mp-brand-voice-dna",
         "./mp-customer-review-voc-miner",
@@ -38,13 +38,19 @@
         "./mp-storefront-landing-cro",
         "./mp-email-deliverability-copy-qa",
         "./mp-ad-policy-ftc-compliance",
-        "./mp-ecommerce-local-profit-math"
+        "./mp-ecommerce-local-profit-math",
+        "./mp-b2b-linkedin-demand-gen",
+        "./mp-cold-outreach-prospecting",
+        "./mp-case-study-proposal-writer",
+        "./mp-executive-roi-reporter",
+        "./mp-pr-press-podcast-pitch",
+        "./mp-seo-content-strategy"
       ]
     },
     {
       "name": "local-business-pack",
       "source": "./skills",
-      "description": "Focused 12-skill pack for brick-and-mortar shops, restaurants, clinics, salons, and local service businesses.",
+      "description": "Focused pack for mom-and-pop shops, restaurants, clinics, salons, and local service businesses.",
       "homepage": "https://github.com/anishpatelyaadada/market-pilot",
       "category": "marketing",
       "license": "MIT",
@@ -60,13 +66,18 @@
         "./mp-hyperlocal-paid-ads",
         "./mp-geo-ai-shopping-visibility",
         "./mp-short-form-reels-tiktok",
-        "./mp-whatsapp-sms-commerce"
+        "./mp-whatsapp-sms-commerce",
+        "./mp-social-calendar-campaign-kit",
+        "./mp-storefront-landing-cro",
+        "./mp-ad-policy-ftc-compliance",
+        "./mp-ecommerce-local-profit-math",
+        "./mp-seo-content-strategy"
       ]
     },
     {
       "name": "ecommerce-pack",
       "source": "./skills",
-      "description": "Focused 14-skill pack for Shopify, WooCommerce, Amazon, and DTC e-commerce stores.",
+      "description": "Focused pack for Shopify, WooCommerce, Amazon, and DTC e-commerce brands.",
       "homepage": "https://github.com/anishpatelyaadada/market-pilot",
       "category": "marketing",
       "license": "MIT",
@@ -84,6 +95,33 @@
         "./mp-ugc-creator-briefs",
         "./mp-storefront-landing-cro",
         "./mp-email-deliverability-copy-qa",
+        "./mp-ecommerce-local-profit-math",
+        "./mp-seo-content-strategy"
+      ]
+    },
+    {
+      "name": "b2b-enterprise-pack",
+      "source": "./skills",
+      "description": "Focused pack for B2B startups, agencies, consultants, and mid-market/enterprise marketing teams.",
+      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "category": "marketing",
+      "license": "MIT",
+      "skills": [
+        "./mp-brand-voice-dna",
+        "./mp-customer-review-voc-miner",
+        "./mp-competitor-store-audit",
+        "./mp-b2b-linkedin-demand-gen",
+        "./mp-cold-outreach-prospecting",
+        "./mp-case-study-proposal-writer",
+        "./mp-executive-roi-reporter",
+        "./mp-pr-press-podcast-pitch",
+        "./mp-seo-content-strategy",
+        "./mp-geo-ai-shopping-visibility",
+        "./mp-content-repurposing-engine",
+        "./mp-social-calendar-campaign-kit",
+        "./mp-storefront-landing-cro",
+        "./mp-email-deliverability-copy-qa",
+        "./mp-ad-policy-ftc-compliance",
         "./mp-ecommerce-local-profit-math"
       ]
     }

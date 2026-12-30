@@ -4,7 +4,7 @@
 Examples:
   python3 scripts/install_local.py --target claude
   python3 scripts/install_local.py --target gemini --pack local
-  python3 scripts/install_local.py --target all --pack ecommerce
+  python3 scripts/install_local.py --target all --pack b2b
   python3 scripts/install_local.py --target claude --skill mp-google-business-profile
 """
 
@@ -17,44 +17,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
 
+UNIVERSAL_CORE = {
+    "mp-brand-voice-dna",
+    "mp-customer-review-voc-miner",
+    "mp-competitor-store-audit",
+    "mp-geo-ai-shopping-visibility",
+    "mp-short-form-reels-tiktok",
+    "mp-content-repurposing-engine",
+    "mp-social-calendar-campaign-kit",
+    "mp-storefront-landing-cro",
+    "mp-email-deliverability-copy-qa",
+    "mp-ad-policy-ftc-compliance",
+    "mp-ecommerce-local-profit-math",
+    "mp-executive-roi-reporter",
+    "mp-seo-content-strategy",
+    "mp-pr-press-podcast-pitch",
+}
+
 PACKS: dict[str, set[str]] = {
-    "local": {
-        "mp-brand-voice-dna",
-        "mp-customer-review-voc-miner",
-        "mp-competitor-store-audit",
+    "local": UNIVERSAL_CORE
+    | {
         "mp-google-business-profile",
         "mp-review-reputation-manager",
         "mp-local-seo-pages-schema",
         "mp-local-promo-event-campaigns",
         "mp-appointment-booking-followups",
         "mp-hyperlocal-paid-ads",
-        "mp-geo-ai-shopping-visibility",
-        "mp-short-form-reels-tiktok",
         "mp-whatsapp-sms-commerce",
-        "mp-social-calendar-campaign-kit",
-        "mp-storefront-landing-cro",
-        "mp-ad-policy-ftc-compliance",
-        "mp-ecommerce-local-profit-math",
     },
-    "ecommerce": {
-        "mp-brand-voice-dna",
-        "mp-customer-review-voc-miner",
-        "mp-competitor-store-audit",
+    "ecommerce": UNIVERSAL_CORE
+    | {
         "mp-ecommerce-pdp-optimizer",
         "mp-amazon-marketplace-listing",
-        "mp-geo-ai-shopping-visibility",
         "mp-cart-checkout-recovery",
         "mp-post-purchase-retention-flows",
         "mp-bundle-offer-pricing-architect",
-        "mp-short-form-reels-tiktok",
         "mp-ugc-creator-briefs",
-        "mp-content-repurposing-engine",
         "mp-whatsapp-sms-commerce",
-        "mp-social-calendar-campaign-kit",
-        "mp-storefront-landing-cro",
-        "mp-email-deliverability-copy-qa",
-        "mp-ad-policy-ftc-compliance",
-        "mp-ecommerce-local-profit-math",
+    },
+    "b2b": UNIVERSAL_CORE
+    | {
+        "mp-b2b-linkedin-demand-gen",
+        "mp-cold-outreach-prospecting",
+        "mp-case-study-proposal-writer",
+        "mp-bundle-offer-pricing-architect",
     },
 }
 
@@ -83,16 +89,17 @@ def main() -> int:
     parser.add_argument(
         "--pack",
         default="all",
-        choices=["all", "local", "ecommerce"],
-        help="Install all 24 skills, only local-business skills, or only e-commerce skills.",
+        choices=["all", "local", "ecommerce", "b2b"],
+        help="Install all 30 skills, or a focused pack (local, ecommerce, b2b).",
     )
-    parser.add_argument("--skill", help="Install a single specific skill by folder name.")
+    parser.add_argument("--skill", help="Install a single specific skill by folder name (e.g., mp-brand-voice-dna).")
     parser.add_argument("--dry-run", action="store_true", help="Print what would be copied without writing files.")
     args = parser.parse_args()
 
     available = sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir() and (p / "SKILL.md").exists())
     if args.skill:
-        selected = [p for p in available if p.name == args.skill]
+        key = args.skill if args.skill.startswith("mp-") else f"mp-{args.skill}"
+        selected = [p for p in available if p.name == key]
         if not selected:
             raise SystemExit(f"Unknown skill: {args.skill}")
     elif args.pack == "all":

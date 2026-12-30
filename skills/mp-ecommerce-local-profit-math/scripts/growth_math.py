@@ -90,6 +90,29 @@ def calc_ab_test(args: argparse.Namespace) -> dict:
     }
 
 
+def calc_b2b_funnel(args: argparse.Namespace) -> dict:
+    mqls = args.leads * (args.mql_rate_pct / 100.0)
+    customers = mqls * (args.close_rate_pct / 100.0)
+    cac = (args.spend / customers) if customers > 0 else None
+    monthly_gross_profit = (args.acv / 12.0) * (args.gross_margin_pct / 100.0)
+    ltv = monthly_gross_profit * args.retention_months
+    ltv_cac = (ltv / cac) if (cac and cac > 0) else None
+    payback_months = (cac / monthly_gross_profit) if (cac and monthly_gross_profit > 0) else None
+    pipeline_revenue = customers * args.acv
+    return {
+        "leads": args.leads,
+        "expected_qualified_opps": round(mqls, 2),
+        "expected_new_customers": round(customers, 2),
+        "spend": round(args.spend, 2),
+        "cac": round(cac, 2) if cac is not None else "NO_CLOSES",
+        "ltv_gross_profit": round(ltv, 2),
+        "ltv_to_cac_ratio": round(ltv_cac, 2) if ltv_cac is not None else "N/A",
+        "cac_payback_months": round(payback_months, 1) if payback_months is not None else "N/A",
+        "first_year_revenue": round(pipeline_revenue, 2),
+        "first_year_roas": round(pipeline_revenue / args.spend, 2) if args.spend > 0 else 0.0,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Marketing unit economics, local ROI, and A/B test calculator.")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -115,12 +138,23 @@ def main() -> int:
     ab.add_argument("--visitors-b", type=int, required=True)
     ab.add_argument("--conversions-b", type=int, required=True)
 
+    b2b = sub.add_parser("b2b-funnel", help="B2B/SaaS/Enterprise CAC, LTV, payback months, and pipeline ROI")
+    b2b.add_argument("--spend", type=float, required=True)
+    b2b.add_argument("--leads", type=int, required=True)
+    b2b.add_argument("--mql-rate-pct", type=float, default=30.0)
+    b2b.add_argument("--close-rate-pct", type=float, default=20.0)
+    b2b.add_argument("--acv", type=float, required=True, help="Annual contract value or annual client spend")
+    b2b.add_argument("--gross-margin-pct", type=float, default=75.0)
+    b2b.add_argument("--retention-months", type=float, default=24.0)
+
     args = parser.parse_args()
     try:
         if args.cmd == "ecom-margin":
             res = calc_ecom_margin(args)
         elif args.cmd == "local-roi":
             res = calc_local_roi(args)
+        elif args.cmd == "b2b-funnel":
+            res = calc_b2b_funnel(args)
         else:
             res = calc_ab_test(args)
     except ValueError as exc:

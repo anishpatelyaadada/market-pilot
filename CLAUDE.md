@@ -3,15 +3,13 @@
 See [AGENTS.md](./AGENTS.md) for the full repository contract.
 
 ## Claude Quick Notes
-- Canonical skills live in `./skills/<skill-name>/SKILL.md`.
+- Canonical skills live in `./skills/mp-*/SKILL.md` (type `/mp-` in Claude Code to list all 30 MarketPilot skills together).
 - Plugin & marketplace definitions live in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
-- To install all 24 skills into your local Claude directory (`~/.claude/skills/`), run:
+- Install locally into `~/.claude/skills/`:
   ```bash
-  python3 scripts/install_local.py --target claude
+  python3 scripts/install_local.py --target claude --pack all        # All 30 skills
+  python3 scripts/install_local.py --target claude --pack local      # Mom-and-pop & local business
+  python3 scripts/install_local.py --target claude --pack ecommerce  # E-commerce & DTC stores
+  python3 scripts/install_local.py --target claude --pack b2b        # B2B, agency & enterprise
   ```
-- To install only local business or only e-commerce skills:
-  ```bash
-  python3 scripts/install_local.py --target claude --pack local
-  python3 scripts/install_local.py --target claude --pack ecommerce
-  ```
-- When editing skills or scripts, run `python3 scripts/validate_skills.py --write-manifest` before committing.
+- Connect live MCP tools: `claude mcp add market-pilot -- npx -y github:anishpatelyaadada/market-pilot mcp`

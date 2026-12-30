@@ -1,7 +1,7 @@
 {
   "name": "market-pilot",
-  "description": "24 specialized AI marketing skills and Python tools for local businesses and e-commerce stores.",
-  "version": "2.0.0",
+  "description": "30 modular AI marketing skills and Python tools for any business—from mom-and-pop shops to e-commerce brands, B2B teams, and enterprise firms.",
+  "version": "2.1.0",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
@@ -11,11 +11,11 @@
   "license": "MIT",
   "keywords": [
     "marketing",
+    "small-business",
+    "enterprise",
+    "b2b",
     "local-business",
     "ecommerce",
-    "shopify",
-    "amazon",
-    "mp-google-business-profile",
     "geo",
     "copywriting",
     "cro"
@@ -44,21 +44,27 @@
     "./skills/mp-storefront-landing-cro",
     "./skills/mp-email-deliverability-copy-qa",
     "./skills/mp-ad-policy-ftc-compliance",
-    "./skills/mp-ecommerce-local-profit-math"
+    "./skills/mp-ecommerce-local-profit-math",
+    "./skills/mp-b2b-linkedin-demand-gen",
+    "./skills/mp-cold-outreach-prospecting",
+    "./skills/mp-case-study-proposal-writer",
+    "./skills/mp-executive-roi-reporter",
+    "./skills/mp-pr-press-podcast-pitch",
+    "./skills/mp-seo-content-strategy"
   ],
   "interface": {
     "displayName": "MarketPilot",
-    "shortDescription": "Local business & e-commerce marketing skills",
-    "longDescription": "24 modular marketing skills and zero-dependency Python tools for local businesses and e-commerce stores: Google Business Profile, review management, local SEO schema, GEO/AI shopping visibility, product page CRO, cart recovery, Reels/TikTok scripts, WhatsApp/SMS commerce, FTC compliance, and profit math.",
+    "shortDescription": "AI marketing skills for any business",
+    "longDescription": "30 modular marketing skills and zero-dependency Python/Node tools for any business—from mom-and-pop shops and local services to e-commerce stores, B2B startups, agencies, and enterprise firms.",
     "developerName": "Anish Patel",
     "category": "Marketing",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://github.com/anishpatelyaadada/market-pilot",
     "supportURL": "https://github.com/anishpatelyaadada/market-pilot/issues",
     "defaultPrompt": [
-      "Optimize my Google Business Profile and draft 4 weekly local posts",
-      "Rewrite my Shopify product page and generate Product + FAQ JSON-LD schema",
-      "Build a 3-email + 2-SMS abandoned cart recovery sequence with profit math"
+      "Interview me with mp-brand-voice-dna to build a brand voice guide for my business",
+      "Plan a 30-day multi-channel campaign and export the calendar as CSV",
+      "Calculate our marketing ROI, break-even ROAS, or B2B CAC/LTV payback"
     ],
     "brandColor": "#0f172a",
     "logo": "./docs/assets/icon.svg"

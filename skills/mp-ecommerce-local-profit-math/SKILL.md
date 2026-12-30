@@ -59,6 +59,14 @@ python3 ./scripts/growth_math.py ab-test \
   --visitors-b 1200 --conversions-b 61
 ```
 
+### D. B2B / Agency / Enterprise Pipeline & CAC/LTV Calculator
+Computes qualified opportunities, CAC, gross-profit LTV, LTV:CAC ratio, CAC payback months, and first-year ROAS:
+
+```bash
+python3 ./scripts/growth_math.py b2b-funnel \
+  --spend 5000 --leads 80 --mql-rate-pct 30 --close-rate-pct 20 --acv 12000
+```
+
 ---
 
 ## Tool 2: Validated UTM Campaign Link Builder ([scripts/utm_builder.py](./scripts/utm_builder.py))

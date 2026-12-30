@@ -61,10 +61,10 @@ jobs:
           out = subprocess.check_output([sys.executable, "mcp/server.py"], input=payload, text=True)
           lines = [json.loads(line) for line in out.strip().splitlines()]
           assert len(lines) == 4
-          assert len(lines[1]["result"]["tools"]) == 12
-          assert len(lines[2]["result"]["prompts"]) == 24
+          assert len(lines[1]["result"]["tools"]) == 13
+          assert len(lines[2]["result"]["prompts"]) == 30
           assert "breakeven_roas" in lines[3]["result"]["content"][0]["text"]
-          print("OK: Python MCP server verified (12 tools, 24 prompts)")
+          print("OK: Python MCP server verified (13 tools, 30 prompts)")
           PY
 
       - name: Smoke-test Node MCP server & CLI
@@ -80,10 +80,10 @@ jobs:
           const input = reqs.map((r) => JSON.stringify(r)).join("\n") + "\n";
           const out = execFileSync("node", ["bin/market-pilot.mjs", "mcp"], { input, encoding: "utf8" });
           const lines = out.trim().split(/\r?\n/).map((l) => JSON.parse(l));
-          if (lines.length !== 4 || lines[2].result.prompts.length !== 24) {
+          if (lines.length !== 4 || lines[2].result.prompts.length !== 30) {
             throw new Error("Node MCP server smoke test failed");
           }
-          console.log("OK: Node MCP server verified (8 tools, 24 prompts)");
+          console.log("OK: Node MCP server verified (9 tools, 30 prompts)");
           JS
 
       - name: Verify POSIX .zip packaging
