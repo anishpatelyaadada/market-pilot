@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.anishpatelyaadada/market-pilot",
   "title": "MarketPilot",
-  "description": "30 universal AI marketing skills + ROAS, B2B CAC/LTV, local ROI, JSON-LD, llms.txt, copy linter, email audit, and UTM tools for any business from mom-and-pop shops to enterprise firms.",
+  "description": "30 universal AI marketing skills + ROAS, B2B CAC/LTV, local ROI, JSON-LD, llms.txt, copy linter, email audit, and UTM tools for any business.",
   "repository": {
     "url": "https://github.com/anishpatelyaadada/market-pilot",
     "source": "github"
   },
-  "websiteUrl": "https://github.com/anishpatelyaadada/market-pilot#connect-via-mcp-one-click--custom-mcp",
+  "websiteUrl": "https://anishpatelyaadada.github.io/market-pilot/",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/anishpatelyaadada/market-pilot/main/docs/assets/icon.svg",
@@ -18,19 +18,12 @@
   "version": "2.1.0",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "github:anishpatelyaadada/market-pilot",
+      "registryType": "oci",
+      "identifier": "ghcr.io/anishpatelyaadada/market-pilot:2.1.0",
       "version": "2.1.0",
-      "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
-      },
-      "packageArguments": [
-        {
-          "type": "positional",
-          "value": "mcp"
-        }
-      ]
+      }
     }
   ]
 }
