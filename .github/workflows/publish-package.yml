@@ -1,0 +1,48 @@
+name: Publish Docker Package to GHCR
+
+# Publishes MarketPilot's zero-dependency MCP server container to GitHub Packages (ghcr.io).
+# Supports both local stdio (`docker run -i --rm ghcr.io/anishpatelyaadada/market-pilot`)
+# and remote Streamable HTTP (`docker run -p 8787:8787 ghcr.io/anishpatelyaadada/market-pilot --http --host 0.0.0.0 --port 8787`).
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "Dockerfile"
+      - "mcp/**"
+      - "skills/**"
+      - "scripts/validate_skills.py"
+      - "server.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Read version from package.json
+        id: ver
+        run: echo "version=$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push OCI image to GitHub Packages (ghcr.io)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/anishpatelyaadada/market-pilot:latest
+            ghcr.io/anishpatelyaadada/market-pilot:${{ steps.ver.outputs.version }}

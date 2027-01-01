@@ -12,6 +12,8 @@
   <img src="https://img.shields.io/badge/scale-Mom--and--Pop%20to%20Enterprise-34D399?style=flat-square" alt="Mom and Pop to Enterprise">
   <img src="https://img.shields.io/badge/MCP-stdio%20%2B%20HTTP-10B981?style=flat-square" alt="MCP Ready">
   <img src="https://img.shields.io/badge/works%20with-Claude%20%7C%20ChatGPT%20%7C%20Gemini-818CF8?style=flat-square" alt="Claude ChatGPT Gemini">
+  <a href="https://github.com/anishpatelyaadada/market-pilot/actions/workflows/ci.yml"><img src="https://github.com/anishpatelyaadada/market-pilot/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+  <a href="https://github.com/anishpatelyaadada/market-pilot/actions/workflows/codeql.yml"><img src="https://github.com/anishpatelyaadada/market-pilot/actions/workflows/codeql.yml/badge.svg" alt="CodeQL Security"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
   <a href="https://github.com/sponsors/anishpatelyaadada"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
 </p>
@@ -26,11 +28,11 @@
 </p>
 
 <p align="center">
+  <a href="https://anishpatelyaadada.github.io/market-pilot/">Interactive Directory</a> ·
   <a href="#how-to-install-on-each-ai-platform">Install Guide</a> ·
   <a href="#connect-via-mcp-one-click--custom-mcp">MCP Connect</a> ·
   <a href="#how-to-call-each-skill-mp--prefix">How to Call Skills</a> ·
-  <a href="#the-30-skill-catalog">30-Skill Catalog</a> ·
-  <a href="#bundled-python-3-tools">Python Tools</a>
+  <a href="#the-30-skill-catalog">30-Skill Catalog</a>
 </p>
 
 <p align="center">
@@ -183,8 +185,19 @@ Or run the **Python 3 MCP server** locally (exact same 13 tools + 30 prompts):
 }
 ```
 
-### Remote Custom MCP Connector (Claude Web / ChatGPT Custom Connectors)
+### Remote Custom MCP Connector & Docker Image (GitHub Packages `ghcr.io`)
 
+Run directly from our official zero-dependency OCI container published on **GitHub Packages (`ghcr.io`)**:
+
+```bash
+# Local stdio MCP container
+docker run -i --rm ghcr.io/anishpatelyaadada/market-pilot:latest
+
+# Hosted Streamable HTTP MCP server (for Claude Web & ChatGPT Custom Connectors)
+docker run -p 8787:8787 ghcr.io/anishpatelyaadada/market-pilot:latest --http --host 0.0.0.0 --port 8787
+```
+
+Or run directly with Python 3:
 ```bash
 python3 mcp/server.py --http --host 0.0.0.0 --port 8787
 # Health check: GET  https://your-domain.com/health
