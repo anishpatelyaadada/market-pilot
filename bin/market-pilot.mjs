@@ -3,11 +3,13 @@
  * MarketPilot CLI & Zero-Dependency MCP Server (Node 18+ ESM)
  *
  * Usage:
- *   npx -y github:anishpatelyaadada/market-pilot install --target claude|gemini|codex|agents|all [--pack all|local|ecommerce]
- *   npx -y github:anishpatelyaadada/market-pilot list [--pack local|ecommerce]
+ *   npx -y github:anishpatelyaadada/market-pilot install --target claude|gemini|codex|agents|all [--pack all|local|ecommerce|b2b]
+ *   npx -y github:anishpatelyaadada/market-pilot update [--target claude|gemini|codex|agents|all] [--pack all|local|ecommerce|b2b]
+ *   npx -y github:anishpatelyaadada/market-pilot list [--pack all|local|ecommerce|b2b]
  *   npx -y github:anishpatelyaadada/market-pilot mcp
  */
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -18,7 +20,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 const SKILLS_DIR = path.join(ROOT, "skills");
-const SERVER_INFO = { name: "market-pilot", version: "2.1.0" };
+
+function loadVersion() {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+    if (typeof pkg.version === "string" && pkg.version.trim()) return pkg.version.trim();
+  } catch {
+    // Fallback if package.json is unavailable
+  }
+  return "2.1.1";
+}
+
+const SERVER_INFO = { name: "market-pilot", version: loadVersion() };
 
 const UNIVERSAL_CORE = [
   "mp-brand-voice-dna",
@@ -808,11 +821,11 @@ function runInstall(flags) {
       process.exit(1);
     }
   } else if (pack !== "all") {
+    if (!PACKS[pack]) {
+      console.error(`Invalid --pack: ${pack}. Use all, local, ecommerce, or b2b.`);
+      process.exit(1);
+    }
     const allowed = PACKS[pack];
-  if (pack !== "all" && !PACKS[pack]) {
-    console.error(`Invalid --pack: ${pack}. Use all, local, ecommerce, or b2b.`);
-    process.exit(1);
-  }
     selected = selected.filter((s) => allowed.has(s.name));
   }
 
@@ -827,7 +840,60 @@ function runInstall(flags) {
         copyDir(s.dir, destSkill);
       }
     }
-    console.log(`Installed ${selected.length} skill(s) into ${rootDest}`);
+    console.log(`Synced ${selected.length} skill(s) (v${SERVER_INFO.version}) into ${rootDest}`);
+  }
+}
+
+function runUpdate(flags) {
+  const home = os.homedir();
+  const destMap = {
+    claude: path.join(home, ".claude", "skills"),
+    gemini: path.join(home, ".gemini", "skills"),
+    codex: path.join(home, ".codex", "skills"),
+    agents: path.join(home, ".agents", "skills"),
+  };
+
+  if (flags.target) {
+    runInstall(flags);
+  } else {
+    const existingTargets = Object.entries(destMap)
+      .filter(([, dir]) => {
+        if (!fs.existsSync(dir)) return false;
+        try {
+          return fs.readdirSync(dir).some((entry) => entry.startsWith("mp-"));
+        } catch {
+          return false;
+        }
+      })
+      .map(([name]) => name);
+
+    if (existingTargets.length) {
+      for (const target of existingTargets) {
+        runInstall({ ...flags, target });
+      }
+    } else {
+      runInstall({ ...flags, target: "all" });
+    }
+  }
+
+  // Also fast-forward any local Claude Code marketplace clone if present
+  const marketplaceCandidates = [
+    path.join(home, ".claude", "plugins", "marketplaces", "market-pilot"),
+    path.join(home, ".claude", "plugins", "marketplaces", "anishpatelyaadada-market-pilot"),
+  ];
+  for (const mpDir of marketplaceCandidates) {
+    if (fs.existsSync(path.join(mpDir, ".git"))) {
+      try {
+        execFileSync("git", ["-C", mpDir, "pull", "--ff-only", "origin", "main"], {
+          stdio: "pipe",
+          timeout: 15000,
+        });
+        console.log(`Updated Claude Code marketplace checkout at ${mpDir}`);
+        console.log("Tip: Run `claude plugin update market-pilot@market-pilot` and `/reload-plugins` in Claude Code.");
+      } catch {
+        console.log(`Note: Could not auto-pull ${mpDir}. Run \`claude plugin marketplace update market-pilot\`.`);
+      }
+    }
   }
 }
 
@@ -847,13 +913,16 @@ if (cmd === "mcp") {
   serveMcpStdio();
 } else if (cmd === "install") {
   runInstall(flags);
+} else if (cmd === "update" || cmd === "sync") {
+  runUpdate(flags);
 } else if (cmd === "list") {
   runList(flags);
 } else {
   console.log(`MarketPilot CLI v${SERVER_INFO.version}
 
 Commands:
-  market-pilot install --target claude|gemini|codex|agents|all [--pack all|local|ecommerce] [--skill mp-...]
-  market-pilot list [--pack all|local|ecommerce]
+  market-pilot install --target claude|gemini|codex|agents|all [--pack all|local|ecommerce|b2b] [--skill mp-...]
+  market-pilot update [--target claude|gemini|codex|agents|all] [--pack all|local|ecommerce|b2b]
+  market-pilot list [--pack all|local|ecommerce|b2b]
   market-pilot mcp`);
 }

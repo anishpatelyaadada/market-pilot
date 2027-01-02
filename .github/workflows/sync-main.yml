@@ -1,0 +1,233 @@
+name: Sync & Release All Targets on Merge to main
+
+# Runs on EVERY push/merge to `main` so every downstream application and client
+# receives the exact latest code automatically:
+#   1. GitHub Releases (vX.Y.Z marked Latest + all 32 .zip skill packs)
+#   2. GitHub Packages / GHCR Docker MCP image (:latest, :X.Y.Z, :sha-<short>)
+#   3. Official MCP Registry (server.json stamped to X.Y.Z + Cosign verified)
+#   4. GitHub Pages Studio Web App (docs/skills-data.json + docs/index.html)
+#   5. Claude Code Plugin Marketplace tracks main commit SHA automatically
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional explicit SemVer (e.g. 2.2.0). Leave empty to auto-bump patch from latest tag."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-main
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Validate & Compute Release Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
+      short_sha: ${{ steps.ver.outputs.short_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validate skills & run security audit
+        run: |
+          python3 scripts/validate_skills.py
+          python3 scripts/security_audit.py
+
+      - name: Compute next monotonic SemVer version
+        id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_VERSION}" ]; then
+            VERSION="${INPUT_VERSION#v}"
+          else
+            VERSION="$(python3 scripts/sync_version.py --next-from-tags)"
+          fi
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "Resolved release version: v${VERSION} (${SHORT_SHA})"
+
+  release:
+    name: Publish GitHub Release & .zip Skill Packs
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Stamp release version & package POSIX .zip archives
+        run: |
+          python3 scripts/sync_version.py --version "${{ needs.prepare.outputs.version }}"
+          python3 scripts/package_zips.py
+
+      - name: Publish GitHub Release (Latest) with all 32 .zip packs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ needs.prepare.outputs.tag }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" dist/market-pilot-all.zip dist/market-pilot-router.zip dist/zips/*.zip --clobber
+            gh release edit "$TAG_NAME" --latest
+          else
+            gh release create "$TAG_NAME" \
+              dist/market-pilot-all.zip \
+              dist/market-pilot-router.zip \
+              dist/zips/*.zip \
+              --target "$TARGET_SHA" \
+              --latest \
+              --title "MarketPilot $TAG_NAME — 30 Universal AI Marketing Skills + MCP Server" \
+              --generate-notes
+          fi
+
+  ghcr:
+    name: Publish Docker MCP Image to GHCR
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Stamp release version into build context
+        run: python3 scripts/sync_version.py --version "${{ needs.prepare.outputs.version }}"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push OCI image to GitHub Packages (ghcr.io)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          labels: |
+            org.opencontainers.image.version=${{ needs.prepare.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          tags: |
+            ghcr.io/anishpatelyaadada/market-pilot:latest
+            ghcr.io/anishpatelyaadada/market-pilot:${{ needs.prepare.outputs.version }}
+            ghcr.io/anishpatelyaadada/market-pilot:sha-${{ needs.prepare.outputs.short_sha }}
+
+  mcp-registry:
+    name: Publish to Official MCP Registry
+    needs: [prepare, ghcr]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.9
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Stamp server.json to matching release version & OCI tag
+        run: python3 scripts/sync_version.py --version "${{ needs.prepare.outputs.version }}" --skip-regen
+
+      - name: Install Sigstore Cosign
+        uses: sigstore/cosign-installer@v4.1.4
+
+      - name: Download and verify mcp-publisher with Cosign
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Authenticate with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server.json to Official MCP Registry
+        run: ./mcp-publisher publish
+
+  pages:
+    name: Deploy GitHub Pages Studio Web App
+    needs: prepare
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Stamp release version & regenerate docs/skills-data.json
+        run: python3 scripts/sync_version.py --version "${{ needs.prepare.outputs.version }}"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

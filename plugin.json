@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "market-pilot",
   "description": "Open-source AI marketing skills & zero-dependency MCP server for Claude Code, ChatGPT, Codex, Gemini & Cursor — 30 skills + 13 tools for SEO, GEO, copywriting, CRO, ads, email, local SEO, Shopify/Amazon & B2B growth.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"

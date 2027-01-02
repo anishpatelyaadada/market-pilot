@@ -18,7 +18,7 @@ COPY --chown=appuser:appuser scripts ./scripts
 COPY --chown=appuser:appuser skills ./skills
 COPY --chown=appuser:appuser references ./references
 COPY --chown=appuser:appuser assets ./assets
-COPY --chown=appuser:appuser SKILL.md skills-manifest.json LICENSE README.md ./
+COPY --chown=appuser:appuser package.json SKILL.md skills-manifest.json LICENSE README.md ./
 
 USER appuser
 

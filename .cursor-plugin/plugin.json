@@ -3,7 +3,7 @@
   "name": "market-pilot",
   "displayName": "MarketPilot",
   "description": "Open-source AI marketing skills & zero-dependency MCP server for Cursor — 30 modular skills (mp-*) + 13 tools for SEO, GEO, copywriting, CRO, Google/Meta ads, email, local SEO, Shopify/Amazon & B2B growth.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": {
     "name": "Anish Patel"
   },
@@ -33,6 +33,15 @@
     "b2b",
     "enterprise"
   ],
-  "tags": ["marketing", "seo", "copywriting", "cro", "ecommerce", "b2b", "mcp", "agent-skills"],
+  "tags": [
+    "marketing",
+    "seo",
+    "copywriting",
+    "cro",
+    "ecommerce",
+    "b2b",
+    "mcp",
+    "agent-skills"
+  ],
   "skills": "./skills/"
 }

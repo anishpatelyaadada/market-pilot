@@ -15,7 +15,7 @@ compatibility: >-
   zero-dependency Python 3 / Node.js MCP tools.
 metadata:
   author: anishpatelyaadada
-  version: "2.1.0"
+  version: "2.1.1"
   category: marketing
 ---
 

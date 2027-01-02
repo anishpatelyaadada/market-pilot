@@ -1,7 +1,6 @@
 {
   "name": "market-pilot",
   "description": "Open-source AI marketing skills & zero-dependency MCP server for Claude Code — 30 modular skills (mp-*) + 13 tools for SEO, GEO, copywriting, CRO, Google/Meta ads, email, local SEO, Shopify/Amazon & B2B growth.",
-  "version": "2.1.0",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"

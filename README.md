@@ -141,15 +141,25 @@ MarketPilot follows the open **Agent Skills (`SKILL.md`)** standard and ships na
 3. Open **Settings → Customize → Skills** → **Add / Upload skill** and select any `mp-*.zip` file (each archive is rooted at `mp-<skill>/SKILL.md`).
 4. Toggle the skill **On**.
 
-#### B. Claude Code (CLI)
+#### B. Claude Code (CLI & Plugin Marketplace — Auto-Synced With `main`)
 ```bash
-# Universal CLI (all 30 skills)
+# Option 1: Claude Code Plugin Marketplace (tracks every commit merged to main)
+claude plugin marketplace add anishpatelyaadada/market-pilot
+claude plugin install market-pilot@market-pilot
+# Inside Claude Code: /plugin → Marketplaces → market-pilot → Enable auto-update
+# Manual refresh anytime:
+claude plugin marketplace update market-pilot && claude plugin update market-pilot@market-pilot
+
+# Option 2: Universal CLI (all 30 skills)
 npx skills add anishpatelyaadada/market-pilot
 
-# Zero-clone pack installer into ~/.claude/skills/
+# Option 3: Zero-clone installer / instant updater into ~/.claude/skills/
 npx -y github:anishpatelyaadada/market-pilot install --target claude --pack all
+npx -y github:anishpatelyaadada/market-pilot update --target claude
 # Focused packs: --pack local | --pack ecommerce | --pack b2b
 ```
+
+> **Automatic Sync on Every Merge to `main`:** Every PR merged into `main` automatically publishes a new versioned **GitHub Release (`releases/latest` `.zip` packs)**, pushes updated **GHCR Docker images (`:latest` + `:vX.Y.Z`)**, updates the **Official MCP Registry**, redeploys **GitHub Pages**, and triggers **Claude Code** commit-SHA updates (`.claude-plugin/plugin.json` omits a static version so Claude Code never gets stuck on a stale cache). Run `npx -y github:anishpatelyaadada/market-pilot update` anytime to sync local skill folders in one command.
 
 ---
 

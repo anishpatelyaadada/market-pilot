@@ -2,21 +2,19 @@
 
 MarketPilot ships with `gemini-extension.json`, `GEMINI.md`, and `.agents/skills.json` for native discovery in **Gemini CLI**, **Antigravity**, and **Gemini Web / App**.
 
-## Install Locally into Gemini (`~/.gemini/skills/`)
+## Install & Sync Locally into Gemini / Antigravity
 
 ```bash
-# Install all 24 skills
-python3 scripts/install_local.py --target gemini
+# Universal CLI (all 30 skills)
+npx skills add anishpatelyaadada/market-pilot
 
-# Or install a focused pack
-python3 scripts/install_local.py --target gemini --pack local
-python3 scripts/install_local.py --target gemini --pack ecommerce
+# Zero-clone installer / updater
+npx -y github:anishpatelyaadada/market-pilot install --target gemini --pack all
+npx -y github:anishpatelyaadada/market-pilot update --target gemini
+# Focused packs: --pack local | --pack ecommerce | --pack b2b
 ```
 
 ## Upload to Gemini Web / App
-1. Build uploadable `.zip` archives:
-   ```bash
-   python3 scripts/package_zips.py
-   ```
+1. Download the latest auto-synced `.zip` archives from **[GitHub Releases](https://github.com/anishpatelyaadada/market-pilot/releases/latest)** (rebuilt automatically on every merge to `main`), or run `python3 scripts/package_zips.py`.
 2. Open **Sidebar → Customize → Skills → Upload**.
-3. Select any skill archive from `dist/zips/<skill-name>.zip`.
+3. Select any skill archive (`mp-*.zip`).

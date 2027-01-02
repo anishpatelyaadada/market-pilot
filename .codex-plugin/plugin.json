@@ -1,7 +1,7 @@
 {
   "name": "market-pilot",
   "description": "Open-source AI marketing skills & zero-dependency MCP/Python tools for ChatGPT & Codex — 30 skills for SEO, GEO, copywriting, CRO, Google/Meta ads, email, local SEO, Shopify/Amazon & B2B growth.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
@@ -66,7 +66,10 @@
     "longDescription": "Open-source suite of 30 modular AI marketing skills (mp-*) and 13 zero-dependency Python/Node MCP tools for SEO, local SEO, GEO/llms.txt, copywriting, CRO, Google & Meta ads, email deliverability, Shopify/Amazon listings, B2B outbound, FTC compliance, and ROAS/CAC math—built for mom-and-pop shops to enterprise teams.",
     "developerName": "Anish Patel",
     "category": "Marketing",
-    "capabilities": ["Read", "Write"],
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
     "websiteURL": "https://anishpatelyaadada.github.io/market-pilot/",
     "supportURL": "https://github.com/anishpatelyaadada/market-pilot/issues",
     "defaultPrompt": [

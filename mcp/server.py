@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dependency Model Context Protocol (MCP) server for MarketPilot.
 
-Exposes all 24 `mp-*` local business & e-commerce marketing skills as MCP
+Exposes all 30 `mp-*` universal business marketing skills as MCP
 Tools, Prompts, and Resources, plus deterministic marketing calculators,
 JSON-LD schema generators, copy linters, email auditor, llms.txt builder,
 UTM builder, and 30-day calendar exporter.
@@ -23,7 +23,21 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
-SERVER_INFO = {"name": "market-pilot", "version": "2.1.0"}
+
+
+def _load_version() -> str:
+    pkg = ROOT / "package.json"
+    if pkg.is_file():
+        try:
+            ver = json.loads(pkg.read_text(encoding="utf-8")).get("version")
+            if isinstance(ver, str) and ver.strip():
+                return ver.strip()
+        except Exception:
+            pass
+    return "2.1.1"
+
+
+SERVER_INFO = {"name": "market-pilot", "version": _load_version()}
 PROTOCOL_VERSION = "2024-11-05"
 MAX_BODY_BYTES = 1_048_576  # 1 MiB cap to prevent memory exhaustion DoS
 SUBPROCESS_TIMEOUT_SEC = 15
