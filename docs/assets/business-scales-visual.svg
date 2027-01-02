@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270" fill="none">
+  <defs>
+    <linearGradient id="bsBg" x1="0" y1="0" x2="920" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="270" rx="20" fill="url(#bsBg)"/>
+  <rect x="1" y="1" width="918" height="268" rx="19" stroke="#334155" stroke-opacity="0.65"/>
+
+  <text x="460" y="34" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.4">WHEN TO USE MARKETPILOT — BUILT FOR EVERY BUSINESS SCALE</text>
+
+  <!-- Card 1: Mom-and-Pop -->
+  <rect x="24" y="56" width="208" height="190" rx="14" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="38" y="70" width="118" height="22" rx="11" fill="#10B981" fill-opacity="0.16"/>
+  <text x="97" y="85" text-anchor="middle" fill="#6EE7B7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="800">MOM-AND-POP</text>
+  <text x="38" y="114" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Local Shops &amp; Services</text>
+  <text x="38" y="138" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Rank in Google Maps</text>
+  <text x="38" y="157" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Reply to 1–5★ reviews</text>
+  <text x="38" y="176" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Stop booking no-shows</text>
+  <text x="38" y="195" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Fill slow weekday hours</text>
+  <text x="38" y="230" fill="#34D399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">--pack local (21 skills)</text>
+
+  <!-- Card 2: E-Commerce -->
+  <rect x="246" y="56" width="208" height="190" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="260" y="70" width="110" height="22" rx="11" fill="#8B5CF6" fill-opacity="0.18"/>
+  <text x="315" y="85" text-anchor="middle" fill="#C4B5FD" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="800">E-COMMERCE</text>
+  <text x="260" y="114" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Shopify, Amazon &amp; DTC</text>
+  <text x="260" y="138" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• High-converting PDPs</text>
+  <text x="260" y="157" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Recover abandoned carts</text>
+  <text x="260" y="176" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Win AI shopping search</text>
+  <text x="260" y="195" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Check discount ROAS</text>
+  <text x="260" y="230" fill="#C4B5FD" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">--pack ecommerce (21)</text>
+
+  <!-- Card 3: B2B & Agency -->
+  <rect x="468" y="56" width="208" height="190" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="482" y="70" width="122" height="22" rx="11" fill="#0EA5E9" fill-opacity="0.18"/>
+  <text x="543" y="85" text-anchor="middle" fill="#7DD3FC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="800">B2B &amp; AGENCIES</text>
+  <text x="482" y="114" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Startups &amp; Consultants</text>
+  <text x="482" y="138" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• LinkedIn demand gen</text>
+  <text x="482" y="157" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• High-reply cold outreach</text>
+  <text x="482" y="176" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Case studies &amp; proposals</text>
+  <text x="482" y="195" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• CAC/LTV payback math</text>
+  <text x="482" y="230" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">--pack b2b (18 skills)</text>
+
+  <!-- Card 4: Enterprise -->
+  <rect x="690" y="56" width="206" height="190" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="704" y="70" width="110" height="22" rx="11" fill="#F59E0B" fill-opacity="0.18"/>
+  <text x="759" y="85" text-anchor="middle" fill="#FCD34D" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="800">ENTERPRISE</text>
+  <text x="704" y="114" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Large Marketing Teams</text>
+  <text x="704" y="138" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Unified brand governance</text>
+  <text x="704" y="157" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• FTC &amp; AI disclosure QA</text>
+  <text x="704" y="176" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Board ROI reporting</text>
+  <text x="704" y="195" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">• Zero-dep Docker MCP</text>
+  <text x="704" y="230" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">--pack all (30 skills)</text>
+</svg>

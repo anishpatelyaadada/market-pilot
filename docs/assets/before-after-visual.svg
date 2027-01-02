@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" fill="none">
+  <defs>
+    <linearGradient id="baBg" x1="0" y1="0" x2="920" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B19"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="afterBorder" x1="480" y1="54" x2="892" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="380" rx="20" fill="url(#baBg)"/>
+  <rect x="1" y="1" width="918" height="378" rx="19" stroke="#334155" stroke-opacity="0.65"/>
+
+  <!-- Header -->
+  <text x="460" y="34" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="0.3">BEFORE vs. AFTER MARKETPILOT — REAL MARKETING OUTPUT</text>
+
+  <!-- BEFORE Card -->
+  <rect x="26" y="54" width="414" height="300" rx="16" fill="#0F172A" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.6"/>
+  <rect x="44" y="72" width="166" height="26" rx="13" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-opacity="0.5"/>
+  <text x="127" y="89" text-anchor="middle" fill="#FCA5A5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="800">✕  BEFORE · GENERIC AI</text>
+
+  <text x="44" y="122" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Prompt: "Write ads and a promo for our shop"</text>
+
+  <rect x="44" y="136" width="378" height="114" rx="10" fill="#020617" stroke="#1E293B"/>
+  <text x="58" y="158" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-style="italic">"In today's fast-paced world, unlock your</text>
+  <text x="58" y="177" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-style="italic">potential with our game-changing, seamless</text>
+  <text x="58" y="196" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-style="italic">solution! 100% GUARANTEED RESULTS —</text>
+  <text x="58" y="215" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-style="italic">ACT NOW for 25% OFF before it's gone!!!"</text>
+  <text x="58" y="238" fill="#F87171" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">44 chars headline (REJECTED) · No margin check</text>
+
+  <!-- Failure tags -->
+  <text x="44" y="274" fill="#FCA5A5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✕  Sounds like AI slop (generic buzzwords)</text>
+  <text x="44" y="296" fill="#FCA5A5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✕  Violates Meta/Google ad &amp; FTC rules</text>
+  <text x="44" y="318" fill="#FCA5A5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✕  Blind 25% discount destroys order profit</text>
+  <text x="44" y="340" fill="#FCA5A5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✕  No schema, no UTMs, no spam score</text>
+
+  <!-- Center Arrow -->
+  <circle cx="460" cy="204" r="18" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>
+  <path d="M453 204H467M462 198L468 204L462 210" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AFTER Card -->
+  <rect x="480" y="54" width="414" height="300" rx="16" fill="#0F172A" stroke="url(#afterBorder)" stroke-width="2"/>
+  <rect x="498" y="72" width="188" height="26" rx="13" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.6"/>
+  <text x="592" y="89" text-anchor="middle" fill="#6EE7B7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="800">✓  AFTER · MARKETPILOT</text>
+
+  <text x="498" y="122" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">/mp-hyperlocal-paid-ads + /mp-ecommerce-local-profit-math</text>
+
+  <rect x="498" y="136" width="378" height="114" rx="10" fill="#020617" stroke="#1E3A5F"/>
+  <text x="512" y="157" fill="#34D399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">[PASS] Google RSA: 23/30 chars · 0 AI clichés</text>
+  <text x="512" y="177" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">"Same-Day Austin Plumber — Upfront Pricing"</text>
+  <text x="512" y="198" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Margin Check: 15% off needs +32.7% orders</text>
+  <text x="512" y="216" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Break-even ROAS: 1.91x · Max CPL: $102.38</text>
+  <text x="512" y="236" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">✓ LocalBusiness JSON-LD + UTM + FTC Clean</text>
+
+  <!-- Win tags -->
+  <text x="498" y="274" fill="#6EE7B7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✓  Matched to your Brand Voice DNA &amp; scale</text>
+  <text x="498" y="296" fill="#6EE7B7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✓  Exact char/byte limits verified by Python/MCP</text>
+  <text x="498" y="318" fill="#6EE7B7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✓  Real break-even ROAS &amp; CAC/LTV math first</text>
+  <text x="498" y="340" fill="#6EE7B7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">✓  FTC, TCPA, Meta &amp; AI-disclosure safe</text>
+</svg>

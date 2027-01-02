@@ -28,11 +28,12 @@
 </p>
 
 <p align="center">
-  <a href="https://anishpatelyaadada.github.io/market-pilot/">Interactive Directory</a> ·
+  <a href="https://anishpatelyaadada.github.io/market-pilot/">Studio Web App</a> ·
+  <a href="#why-marketpilot-helps">Why</a> ·
+  <a href="#before--after-examples">Before &amp; After</a> ·
   <a href="#how-to-install-on-each-ai-platform">Install Guide</a> ·
   <a href="#connect-via-mcp-one-click--custom-mcp">MCP Connect</a> ·
-  <a href="#how-to-call-each-skill-mp--prefix">How to Call Skills</a> ·
-  <a href="#the-30-skill-catalog">30-Skill Catalog</a>
+  <a href="#the-30-skill-catalog">30 Skills</a>
 </p>
 
 <p align="center">
@@ -41,7 +42,41 @@
 
 ---
 
-## Built for Any Business Size
+## Why MarketPilot Helps
+
+Ask generic AI to *"write marketing copy"* and you get corporate buzzwords, rejected ad character counts, hallucinated stats, and margin-destroying discounts. **MarketPilot** fixes that with 30 structured playbooks + 13 deterministic Python/Node MCP tools:
+
+- **Zero AI Slop:** Grounds every asset in your **Brand Voice DNA** (`/mp-brand-voice-dna`) and bans robotic clichés.
+- **Exact Math & Platform Limits:** Verifies Google RSA 30-char headlines, Amazon 249-byte backend terms, email spam scores, `LocalBusiness`/`Product` JSON-LD, `llms.txt`, break-even ROAS, local CPL, and B2B CAC/LTV payback automatically.
+- **Policy & FTC Safe:** Catches Meta ad-account ban triggers, fake urgency, TCPA SMS rules, and AI disclosure requirements *before* publishing.
+- **100% Safe & Zero Dependencies:** Standard library only (0 npm / PyPI packages), CodeQL scanned, Cosign verified, and zero hidden telemetry.
+
+---
+
+## Before & After Examples
+
+<p align="center">
+  <img src="docs/assets/before-after-visual.svg" alt="Before vs After MarketPilot comparison showing generic AI copy vs verified MarketPilot output" width="880">
+</p>
+
+| Scenario | ❌ Before (Generic AI Prompt) | ✅ After (MarketPilot `/mp-*` + Live Tools) |
+| :--- | :--- | :--- |
+| **Mom-and-Pop Local Ads** | 62-char headline (rejected by Google RSA), *"unlock seamless #1 plumbing!"* | **`/mp-hyperlocal-paid-ads`**: `[PASS] 23/30 chars` *"Same-Day Austin Plumber"*, 0 AI clichés, exact Max CPL `$102.38` |
+| **E-Commerce Promo & PDP** | Blind *"20% off today only!"* (destroys margin + fake scarcity), no JSON-LD | **`/mp-ecommerce-pdp-optimizer` + `mp_calc_ecom_margin`**: warns 15% off needs `+32.7%` extra orders (ROAS `1.91x`) + valid `Product` JSON-LD |
+| **B2B Cold Outreach** | ALL-CAPS subject + 220-word *"I hope this email finds you well"* spam blast | **`/mp-cold-outreach-prospecting` + `mp_audit_email`**: `100/100` deliverability score, 75-word trigger email + `17.3x` LTV:CAC funnel math |
+| **Enterprise Compliance & GEO** | *"Tired of your acne? Cures in 7 days!"* (Meta account ban + FTC risk) | **`/mp-ad-policy-ftc-compliance` + `/mp-geo-ai-shopping-visibility`**: policy-safe rewrite + verified `/llms.txt` for AI search |
+
+---
+
+## How It Works & When to Use It
+
+<p align="center">
+  <img src="docs/assets/workflow-architecture.svg" alt="How MarketPilot works in 3 simple steps: Install Once, Type /mp-, Verify and Ship" width="880">
+</p>
+
+<p align="center">
+  <img src="docs/assets/business-scales-visual.svg" alt="When to use MarketPilot across mom-and-pop, e-commerce, B2B, and enterprise businesses" width="880">
+</p>
 
 Whether you're a **solo mom-and-pop shop**, a **growing online store**, a **B2B agency/startup**, or an **enterprise marketing organization**, MarketPilot adapts every workflow to your real budget, team size, and channels:
 
