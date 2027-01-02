@@ -1,4 +1,4 @@
-FROM python:3.12-alpine
+FROM python:3.15-alpine
 
 LABEL org.opencontainers.image.source="https://github.com/anishpatelyaadada/market-pilot"
 LABEL org.opencontainers.image.description="MarketPilot — 30 universal AI marketing skills (mp-*) + zero-dependency MCP server (stdio & Streamable HTTP) for any business"
