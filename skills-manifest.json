@@ -11,7 +11,7 @@
       "has_scripts": false
     },
     "mp-amazon-marketplace-listing": {
-      "hash": "5b4d1a18aafa586c",
+      "hash": "b7f62022ecdb3011",
       "files": 2,
       "category": "ecommerce",
       "vertical": "ecommerce",
@@ -88,21 +88,21 @@
       "has_scripts": false
     },
     "mp-ecommerce-local-profit-math": {
-      "hash": "7c508e13e72e2bba",
+      "hash": "c311745b1244f5d9",
       "files": 3,
       "category": "conversion-ops",
       "vertical": "universal",
       "has_scripts": true
     },
     "mp-ecommerce-pdp-optimizer": {
-      "hash": "b509cc30e4430230",
+      "hash": "3ce028cc738b4495",
       "files": 2,
       "category": "ecommerce",
       "vertical": "ecommerce",
       "has_scripts": true
     },
     "mp-email-deliverability-copy-qa": {
-      "hash": "dfbbdf54522c2a44",
+      "hash": "9b9a25e14c58eb14",
       "files": 2,
       "category": "conversion-ops",
       "vertical": "universal",
@@ -116,7 +116,7 @@
       "has_scripts": false
     },
     "mp-geo-ai-shopping-visibility": {
-      "hash": "5fa58c9fe5161114",
+      "hash": "bae5a8dd8650d8a0",
       "files": 2,
       "category": "ecommerce",
       "vertical": "universal",
@@ -130,7 +130,7 @@
       "has_scripts": false
     },
     "mp-hyperlocal-paid-ads": {
-      "hash": "67b52430623bc6b4",
+      "hash": "ee67af1fc67fd568",
       "files": 2,
       "category": "local-business",
       "vertical": "local",
@@ -144,7 +144,7 @@
       "has_scripts": false
     },
     "mp-local-seo-pages-schema": {
-      "hash": "1393a2d5d85701c4",
+      "hash": "7cb09ff92ce1bc3c",
       "files": 2,
       "category": "local-business",
       "vertical": "local",
@@ -186,7 +186,7 @@
       "has_scripts": false
     },
     "mp-social-calendar-campaign-kit": {
-      "hash": "7c7eda886588b12f",
+      "hash": "ea992f683b267398",
       "files": 2,
       "category": "social-video",
       "vertical": "universal",

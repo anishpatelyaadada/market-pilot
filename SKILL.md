@@ -1,24 +1,27 @@
 ---
 name: market-pilot
 description: >-
-  End-to-end universal business marketing skill suite for any business—from
-  mom-and-pop shops and solo founders to e-commerce stores, B2B startups,
-  agencies, and enterprise firms. Use when planning campaigns, defining brand
-  voice, SEO/GEO, social/video, ads, emails, outbound, proposals, compliance,
-  or ROI analytics.
+  Open-source AI marketing skills suite & zero-dependency MCP server (30 mp-*
+  skills + 13 Python/Node tools) for Claude Code, ChatGPT, Codex, Gemini,
+  Cursor, and AI agents. Use for SEO, local SEO, GEO / llms.txt, copywriting,
+  landing-page CRO, Google & Meta ads, email marketing & spam QA, cold
+  outreach, LinkedIn demand gen, Shopify/Amazon listings, Google Business
+  Profile, reviews, FTC compliance, ROAS, and executive ROI reporting—scaled
+  from mom-and-pop shops to e-commerce brands, B2B agencies, and enterprise.
 license: MIT
 compatibility: >-
-  Works with Claude, ChatGPT, Gemini, Codex, Cursor, and Antigravity. Includes
-  30 mp-* modular skills under skills/ and zero-dependency Python 3 / Node MCP tools.
+  Works with Claude, Claude Code, ChatGPT, OpenAI Codex, Gemini, Antigravity,
+  Cursor, and MCP clients. Includes 30 mp-* modular skills under skills/ and 13
+  zero-dependency Python 3 / Node.js MCP tools.
 metadata:
   author: anishpatelyaadada
   version: "2.1.0"
   category: marketing
 ---
 
-# MarketPilot — Universal Business Marketing Suite (30 Skills)
+# MarketPilot — Open-Source AI Marketing Skills & MCP Server (30 Skills)
 
-MarketPilot adapts to **any business scale**—from a neighborhood mom-and-pop shop or solo service provider to an online store, B2B startup, agency, or enterprise firm.
+MarketPilot is a universal AI marketing skill suite that adapts to **any business scale**—from a neighborhood mom-and-pop shop or solo service provider to a Shopify/Amazon store, B2B startup, marketing agency, or enterprise team.
 
 ## Core Operating Rules
 

@@ -1,0 +1,69 @@
+# MarketPilot
+
+> Open-source library of 30 modular AI marketing skills (`mp-*`) and 13 zero-dependency MCP & Python 3 marketing tools for Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Gemini, Google Antigravity, and Cursor—built for local small businesses, e-commerce brands, B2B startups, agencies, and enterprise teams.
+
+Website: https://anishpatelyaadada.github.io/market-pilot/
+Repository: https://github.com/anishpatelyaadada/market-pilot
+License: MIT
+
+## Key Verified Facts
+
+- 30 modular `mp-*` skills following the open Agent Skills (`SKILL.md`) specification (`agentskills.io`).
+- 13 deterministic, zero-dependency MCP tools (Node.js stdio + Python 3 stdio & Streamable HTTP + OCI Docker image on `ghcr.io/anishpatelyaadada/market-pilot`).
+- Zero third-party npm or PyPI dependencies; standard library only, CodeQL scanned, and Sigstore Cosign verified.
+- Installable via `npx skills add anishpatelyaadada/market-pilot`, zero-clone pack CLI (`--pack all | local | ecommerce | b2b`), ready-made `.zip` packs from GitHub Releases, or MCP (`claude mcp add`, `codex mcp add`, `gemini mcp add`, or One-Click Cursor MCP).
+- Covers 4 business scales: Mom-and-Pop / Local Services, E-Commerce / Shopify / Amazon DTC, B2B / Startups / Agencies, and Mid-Market / Enterprise.
+
+## Canonical Pages
+
+- [MarketPilot Studio Web App](https://anishpatelyaadada.github.io/market-pilot/): Interactive 30-skill directory, Before & After showcase, and multi-platform install & MCP guide.
+- [GitHub Repository & README](https://github.com/anishpatelyaadada/market-pilot): Full documentation, installation steps, MCP setup, and 30-skill catalog.
+- [Root Suite Router (`SKILL.md`)](https://github.com/anishpatelyaadada/market-pilot/blob/main/SKILL.md): Universal router skill that selects the right `mp-*` specialist skill by business scale.
+- [Machine-Readable Skill Catalog (`skills-data.json`)](https://anishpatelyaadada.github.io/market-pilot/skills-data.json): JSON metadata for all 30 `mp-*` skills.
+- [Official MCP Registry Manifest (`server.json`)](https://github.com/anishpatelyaadada/market-pilot/blob/main/server.json): MCP Registry definition (`io.github.anishpatelyaadada/market-pilot`).
+- [Latest `.zip` Releases](https://github.com/anishpatelyaadada/market-pilot/releases/latest): Pre-packaged `.zip` skill archives for Claude, ChatGPT, and Gemini web/desktop apps.
+- [Security Policy](https://github.com/anishpatelyaadada/market-pilot/blob/main/SECURITY.md): Supply-chain guarantees and vulnerability reporting.
+
+## 30 Modular Marketing Skills (`mp-*`)
+
+### Foundation & Brand Intelligence
+- [mp-brand-voice-dna](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-brand-voice-dna/SKILL.md): Brand voice guide and Business Scale Adapter (mom-and-pop to enterprise).
+- [mp-customer-review-voc-miner](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-customer-review-voc-miner/SKILL.md): Voice-of-Customer mining from reviews, support tickets, and call notes.
+- [mp-competitor-store-audit](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-competitor-store-audit/SKILL.md): Side-by-side competitor teardown and 30-day positioning counter-strategy.
+
+### Local Business & Brick-and-Mortar Growth
+- [mp-google-business-profile](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-google-business-profile/SKILL.md): Google Business Profile categories, 750-char description, services, Q&As, and weekly posts.
+- [mp-review-reputation-manager](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-review-reputation-manager/SKILL.md): 1-to-5-star review replies with de-escalation rules and compliant review-ask kit.
+- [mp-local-seo-pages-schema](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-local-seo-pages-schema/SKILL.md): City/service-area SEO pages plus `LocalBusiness` and `FAQPage` JSON-LD generator.
+- [mp-local-promo-event-campaigns](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-local-promo-event-campaigns/SKILL.md): Slow-day promos, flyers, Nextdoor copy, and neighborhood partner pitches.
+- [mp-appointment-booking-followups](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-appointment-booking-followups/SKILL.md): Missed-call text-back, 5-touch quote follow-ups, and no-show reminders.
+- [mp-hyperlocal-paid-ads](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-hyperlocal-paid-ads/SKILL.md): Geo-targeted Google RSA, Meta, and Nextdoor ads with strict character linter.
+
+### E-Commerce, Retail & AI Search / GEO
+- [mp-ecommerce-pdp-optimizer](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-ecommerce-pdp-optimizer/SKILL.md): High-converting Shopify/WooCommerce PDPs with `Product`, `Offer`, and `FAQ` JSON-LD.
+- [mp-amazon-marketplace-listing](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-amazon-marketplace-listing/SKILL.md): Amazon, Etsy, and Walmart titles, bullets, A+ outline, and 249-byte backend search term linter.
+- [mp-geo-ai-shopping-visibility](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-geo-ai-shopping-visibility/SKILL.md): ChatGPT, Gemini, and Perplexity AI search citation optimization and `llms.txt` generator.
+- [mp-cart-checkout-recovery](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-cart-checkout-recovery/SKILL.md): Margin-safe 4-touch abandoned checkout and browse abandonment email flows.
+- [mp-post-purchase-retention-flows](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-post-purchase-retention-flows/SKILL.md): Anti-remorse welcome, delivery check-ins, replenishment, and win-back flows.
+- [mp-bundle-offer-pricing-architect](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-bundle-offer-pricing-architect/SKILL.md): Good/Better/Best pricing tiers, AOV bundles, and free-shipping thresholds.
+
+### B2B, Startups, Agencies & Enterprise
+- [mp-b2b-linkedin-demand-gen](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-b2b-linkedin-demand-gen/SKILL.md): Executive LinkedIn posts, PDF carousels, and comment-to-DM funnels.
+- [mp-cold-outreach-prospecting](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-cold-outreach-prospecting/SKILL.md): High-reply 4-touch B2B cold email and LinkedIn DM outreach sequences.
+- [mp-case-study-proposal-writer](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-case-study-proposal-writer/SKILL.md): Customer case studies, executive one-pagers, RFP summaries, and 3-tier proposals.
+- [mp-pr-press-podcast-pitch](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-pr-press-podcast-pitch/SKILL.md): Press releases, journalist pitches, podcast outreach, and crisis comms.
+
+### Short-Form Video, Social, UGC & Direct Messaging
+- [mp-short-form-reels-tiktok](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-short-form-reels-tiktok/SKILL.md): Timestamped 20-45s Reels, TikTok, and Shorts scripts with 3 testable 0-3s hooks.
+- [mp-ugc-creator-briefs](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-ugc-creator-briefs/SKILL.md): Creator outreach DMs, filming shot lists, 3-hook briefs, and usage-rights checklists.
+- [mp-content-repurposing-engine](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-content-repurposing-engine/SKILL.md): Repurpose 1 pillar asset into 8 channel-native deliverables.
+- [mp-whatsapp-sms-commerce](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-whatsapp-sms-commerce/SKILL.md): TCPA-compliant WhatsApp Business and SMS campaigns, VIP drops, and DM scripts.
+- [mp-social-calendar-campaign-kit](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-social-calendar-campaign-kit/SKILL.md): Campaign briefs and 30-day CSV/Markdown content calendar exporter.
+
+### SEO, Conversion, Compliance & Executive Analytics
+- [mp-seo-content-strategy](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-seo-content-strategy/SKILL.md): Revenue-first keyword clustering, pillar plans, writer SEO briefs, and internal linking.
+- [mp-storefront-landing-cro](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-storefront-landing-cro/SKILL.md): 7-point mobile and desktop landing-page CRO audit and hero rewrite.
+- [mp-email-deliverability-copy-qa](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-email-deliverability-copy-qa/SKILL.md): Email copywriting with deterministic Python spam-trigger and deliverability scoring.
+- [mp-ad-policy-ftc-compliance](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-ad-policy-ftc-compliance/SKILL.md): Meta, Google, TikTok ad policy, FTC pricing/reviews, TCPA SMS, and AI disclosure compliance audit.
+- [mp-ecommerce-local-profit-math](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-ecommerce-local-profit-math/SKILL.md): Break-even ROAS, local CPL ROI, B2B CAC/LTV payback, A/B z-test, and UTM builder.
+- [mp-executive-roi-reporter](https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/mp-executive-roi-reporter/SKILL.md): Owner, agency client, and board-ready ROI reports with anomaly diagnostics.

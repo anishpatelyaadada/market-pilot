@@ -18,9 +18,11 @@
   <a href="https://github.com/sponsors/anishpatelyaadada"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
 </p>
 
-<p align="center"><b>30 open-source AI marketing skills + zero-dependency MCP servers &amp; Python 3 tools built for ANY business—from neighborhood mom-and-pop shops to e-commerce brands, B2B startups, agencies, and enterprise firms.</b></p>
+<h1 align="center">MarketPilot — Open-Source AI Marketing Skills &amp; MCP Server</h1>
 
-<p align="center">Install once into <b>Claude</b>, <b>ChatGPT / Codex</b>, <b>Gemini / Antigravity</b>, or <b>Cursor</b>.</p>
+<p align="center"><b>30 open-source AI marketing skills (<code>mp-*</code>) + 13 zero-dependency MCP server &amp; Python 3 tools for SEO, GEO, copywriting, CRO, Google &amp; Meta ads, email marketing, local SEO, Shopify/Amazon, and B2B growth—built for ANY business.</b></p>
+
+<p align="center">Install once into <b>Claude Code / Claude.ai</b>, <b>ChatGPT / OpenAI Codex</b>, <b>Gemini CLI / Antigravity</b>, <b>Cursor</b>, or any <b>Agent Skills / MCP</b> client.</p>
 
 <p align="center">
   <a href="https://github.com/anishpatelyaadada/market-pilot/releases/latest"><img src="docs/assets/btn-download-zip.svg" height="50" alt="Download .zip Pack"></a>&nbsp;&nbsp;
@@ -29,16 +31,39 @@
 
 <p align="center">
   <a href="https://anishpatelyaadada.github.io/market-pilot/">Studio Web App</a> ·
+  <a href="#about-this-repository">About</a> ·
   <a href="#why-marketpilot-helps">Why</a> ·
   <a href="#before--after-examples">Before &amp; After</a> ·
   <a href="#how-to-install-on-each-ai-platform">Install Guide</a> ·
   <a href="#connect-via-mcp-one-click--custom-mcp">MCP Connect</a> ·
-  <a href="#the-30-skill-catalog">30 Skills</a>
+  <a href="#the-30-skill-catalog">30 Skills</a> ·
+  <a href="#frequently-asked-questions-faq">FAQ</a>
 </p>
 
 <p align="center">
-  <img src="docs/assets/hero-animated.svg" alt="MarketPilot animated workflow connecting Claude, ChatGPT, and Gemini to 30 universal business marketing skills" width="880">
+  <img src="docs/assets/hero-animated.svg" alt="MarketPilot animated workflow connecting Claude Code, ChatGPT, Codex, Gemini, and Cursor to 30 AI marketing skills and MCP tools" width="880">
 </p>
+
+---
+
+## About This Repository
+
+**MarketPilot** is a free, MIT-licensed library of **30 modular AI marketing skills** (`skills/mp-*/SKILL.md`) paired with a **zero-dependency Model Context Protocol (MCP) server** (Node.js & Python 3) and **13 deterministic marketing calculators, linters, and schema generators**.
+
+Most AI marketing prompt collections only work for one platform or only cover SaaS copywriting. MarketPilot follows the open **Agent Skills (`SKILL.md`)** and **MCP** standards so founders, marketers, agencies, and developers can run structured, policy-safe marketing workflows across every major AI assistant—calibrated to real business scale:
+
+- **Mom-and-Pop & Local Service Businesses:** Google Business Profile optimization, local SEO city/service pages with `LocalBusiness` JSON-LD, calm 1–5 star review management, hyperlocal Google RSA & Meta ads, slow-day promos, and missed-call/appointment follow-ups.
+- **E-Commerce, Shopify, WooCommerce & Amazon Brands:** High-converting product detail pages (PDPs) with `Product`/`Offer`/`FAQ` JSON-LD, Amazon 249-byte backend search term linting, AI search / GEO (`llms.txt`) visibility, margin-safe cart recovery, post-purchase retention, bundles, and break-even ROAS math.
+- **B2B Startups, Consultants & Marketing Agencies:** Executive LinkedIn demand generation, high-reply cold email & LinkedIn DM outreach with spam-score auditing, customer case studies, 3-tier proposals, PR/podcast pitching, SEO keyword clustering, and B2B CAC/LTV payback modeling.
+- **Mid-Market & Enterprise Marketing Teams:** Brand voice governance (`mp-brand-voice-dna`), Meta/Google/TikTok ad policy & FTC/TCPA/AI-disclosure compliance audits, executive board-ready ROI reporting, and zero-dependency Docker/OCI MCP deployment (`ghcr.io`).
+
+| Capability | Raw AI Prompt | Playbook-Only Skill Repos | **MarketPilot (`mp-*` + MCP)** |
+| :--- | :--- | :--- | :--- |
+| **Structured Marketing Workflows** | Generic, inconsistent | Markdown instructions only | **30 modular `mp-*` skills** with brand-voice & anti-cliché guardrails |
+| **Deterministic Math & Linters** | Hallucinates ROAS, char counts & JSON-LD | None (LLM guesses limits) | **13 live MCP & Python 3 tools** (ROAS, CPL, CAC/LTV, A/B z-test, RSA/Amazon linters, spam score, JSON-LD, `llms.txt`, UTM, CSV calendar) |
+| **Business Scale Coverage** | One-size-fits-all | Mostly B2B SaaS only | **4 full tracks:** Mom-and-Pop / Local, E-Commerce / DTC, B2B / Agency & Enterprise |
+| **Cross-Platform Support** | Copy-paste only | Usually Claude-only | **Claude, Claude Code, ChatGPT, Codex, Gemini, Antigravity, Cursor & Docker HTTP MCP** |
+| **Supply-Chain Security** | N/A | Varies | **0 third-party npm/PyPI deps**, CodeQL scanned, Sigstore Cosign verified, MIT licensed |
 
 ---
 
@@ -416,8 +441,28 @@ market-pilot/
 
 ---
 
+## Frequently Asked Questions (FAQ)
+
+### What are AI marketing skills (`SKILL.md`) and how do they work?
+Agent Skills (`SKILL.md`) are portable, modular instruction packages recognized natively by **Claude Code**, **Claude.ai**, **ChatGPT**, **OpenAI Codex**, **Gemini**, **Google Antigravity**, and **Cursor**. Instead of pasting fragile prompts every session, installing MarketPilot gives your AI assistant 30 domain-specific marketing playbooks (`mp-*`) that trigger automatically—or on demand when you type `/mp-`.
+
+### Which AI platforms and MCP clients work with MarketPilot?
+MarketPilot works out of the box with **Claude (`claude.ai`, Claude Desktop, Claude Code)**, **ChatGPT & OpenAI Codex**, **Google Gemini & Antigravity**, **Cursor**, **Windsurf**, and any **Model Context Protocol (MCP)** or `agentskills.io`-compatible agent. You can install via `npx skills add anishpatelyaadada/market-pilot`, upload ready-made `.zip` bundles from GitHub Releases, or connect the stdio / Streamable HTTP MCP server.
+
+### What do the 13 built-in MCP and Python 3 tools do?
+LLMs frequently miscount character/byte limits, guess ROAS/CAC math, or emit malformed JSON-LD. MarketPilot's 13 deterministic tools run locally via Node.js or Python 3 (standard library only) to calculate **e-commerce break-even ROAS & discount margin impact**, **local business lead-to-job ROI & max CPL**, **B2B CAC/LTV payback**, **A/B test statistical significance**, **Google RSA / Meta / Amazon 249-byte copy limits**, **email spam-trigger scores**, **`LocalBusiness` / `Product` / `FAQPage` JSON-LD**, **`llms.txt` files**, **UTM links**, and **30-day CSV content calendars**.
+
+### Does MarketPilot work for local small businesses, e-commerce stores, and B2B agencies?
+Yes. Start with `/mp-brand-voice-dna` to calibrate tone, budget, and channel mix to your exact business scale, or install a focused pack (`--pack local` for neighborhood shops/clinics/trades, `--pack ecommerce` for Shopify/WooCommerce/Amazon DTC brands, `--pack b2b` for startups/agencies/enterprise, or `--pack all` for all 30 skills).
+
+### Is MarketPilot free, open-source, and safe for business teams?
+Yes. MarketPilot is **100% free and MIT-licensed**, uses **zero third-party npm or PyPI dependencies** (Python 3 and Node.js standard libraries only), collects zero hidden telemetry, and runs automated CI validation, **CodeQL security scanning**, and **Sigstore Cosign** verification.
+
+---
+
 ## Community & Policies
 
+- **Interactive Skill Directory:** [MarketPilot Studio Web App](https://anishpatelyaadada.github.io/market-pilot/) ([`llms.txt`](https://anishpatelyaadada.github.io/market-pilot/llms.txt))
 - **Sponsor the Project:** [GitHub Sponsors](https://github.com/sponsors/anishpatelyaadada)
 - **Bugs & Skill Requests:** [GitHub Issues](https://github.com/anishpatelyaadada/market-pilot/issues)
 - **Releases & `.zip` Packs:** [GitHub Releases](https://github.com/anishpatelyaadada/market-pilot/releases)

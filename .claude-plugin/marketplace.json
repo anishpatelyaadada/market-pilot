@@ -1,6 +1,6 @@
 {
   "name": "market-pilot",
-  "description": "30 modular AI marketing skills and Python tools for any business—from mom-and-pop shops to enterprise firms.",
+  "description": "Open-source AI marketing skills & zero-dependency MCP/Python tools for Claude Code — 30 modular skills (mp-*) for SEO, GEO, copywriting, CRO, Google/Meta ads, email, local SEO, Shopify/Amazon & B2B growth.",
   "owner": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
@@ -9,11 +9,11 @@
     {
       "name": "market-pilot",
       "source": "./skills",
-      "description": "Complete 30-skill universal marketing suite for any business—from solo and mom-and-pop shops to e-commerce brands, B2B startups, agencies, and enterprise firms.",
-      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "description": "Complete 30-skill AI marketing suite (mp-*) for SEO, GEO/llms.txt, copywriting, CRO, Google & Meta ads, email deliverability, local SEO, Shopify/Amazon listings, B2B outbound, FTC compliance & ROAS math.",
+      "homepage": "https://anishpatelyaadada.github.io/market-pilot/",
       "category": "marketing",
       "license": "MIT",
-      "keywords": ["marketing", "small-business", "enterprise", "b2b", "local-business", "ecommerce", "geo", "agent-skills"],
+      "keywords": ["marketing", "marketing-skills", "claude-code", "claude-skills", "agent-skills", "mcp", "seo", "local-seo", "geo", "copywriting", "cro", "email-marketing", "ecommerce", "shopify", "small-business", "b2b", "enterprise"],
       "skills": [
         "./mp-brand-voice-dna",
         "./mp-customer-review-voc-miner",
@@ -50,8 +50,8 @@
     {
       "name": "local-business-pack",
       "source": "./skills",
-      "description": "Focused pack for mom-and-pop shops, restaurants, clinics, salons, and local service businesses.",
-      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "description": "Local SEO, Google Business Profile, review replies, hyperlocal Google/Meta ads, local promos & missed-call follow-ups for mom-and-pop shops, clinics, restaurants & trades.",
+      "homepage": "https://anishpatelyaadada.github.io/market-pilot/",
       "category": "marketing",
       "license": "MIT",
       "skills": [
@@ -77,8 +77,8 @@
     {
       "name": "ecommerce-pack",
       "source": "./skills",
-      "description": "Focused pack for Shopify, WooCommerce, Amazon, and DTC e-commerce brands.",
-      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "description": "PDP copywriting & Product JSON-LD, Amazon 249-byte listings, AI shopping GEO/llms.txt, cart recovery, retention emails, bundles & break-even ROAS math for Shopify, WooCommerce, Amazon & DTC stores.",
+      "homepage": "https://anishpatelyaadada.github.io/market-pilot/",
       "category": "marketing",
       "license": "MIT",
       "skills": [
@@ -102,8 +102,8 @@
     {
       "name": "b2b-enterprise-pack",
       "source": "./skills",
-      "description": "Focused pack for B2B startups, agencies, consultants, and mid-market/enterprise marketing teams.",
-      "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+      "description": "LinkedIn demand gen, cold email outreach & spam QA, case studies, 3-tier proposals, PR pitching, SEO strategy, FTC compliance & executive ROI reporting for B2B startups, agencies & enterprise teams.",
+      "homepage": "https://anishpatelyaadada.github.io/market-pilot/",
       "category": "marketing",
       "license": "MIT",
       "skills": [

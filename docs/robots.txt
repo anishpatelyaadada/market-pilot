@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anishpatelyaadada.github.io/market-pilot/sitemap.xml
