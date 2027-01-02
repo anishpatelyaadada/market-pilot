@@ -15,7 +15,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from validate_skills import parse_frontmatter  # noqa: E402
 
 
+def _load_version() -> str:
+    pkg_path = ROOT / "package.json"
+    if pkg_path.is_file():
+        pkg_ver = json.loads(pkg_path.read_text(encoding="utf-8")).get("version")
+        if isinstance(pkg_ver, str) and pkg_ver.strip():
+            return pkg_ver.strip()
+    return "2.1.1"
+
+
 def main() -> int:
+    version = _load_version()
     skills = []
     for sdir in sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir() and (p / "SKILL.md").exists()):
         sm = sdir / "SKILL.md"
@@ -35,7 +45,7 @@ def main() -> int:
                 "description": fm.get("description", ""),
                 "category": meta.get("category", "marketing"),
                 "vertical": meta.get("vertical", "universal"),
-                "version": meta.get("version", "2.1.0"),
+                "version": version,
                 "scripts": py_scripts,
                 "githubUrl": f"https://github.com/anishpatelyaadada/market-pilot/blob/main/skills/{sdir.name}/SKILL.md",
                 "zipUrl": f"https://github.com/anishpatelyaadada/market-pilot/releases/latest/download/{sdir.name}.zip",
@@ -46,7 +56,7 @@ def main() -> int:
 
     payload = {
         "name": "MarketPilot",
-        "version": "2.1.0",
+        "version": version,
         "totalSkills": len(skills),
         "totalMcpTools": 13,
         "repoUrl": "https://github.com/anishpatelyaadada/market-pilot",
@@ -54,7 +64,7 @@ def main() -> int:
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {OUT_PATH.relative_to(ROOT)} ({len(skills)} skills).")
+    print(f"Wrote {OUT_PATH.relative_to(ROOT)} ({len(skills)} skills, v{version}).")
     return 0
 
 

@@ -48,8 +48,15 @@ jobs:
               ".agents/skills.json",
           ]
           for f in files:
-              json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
-          print(f"OK: {len(files)} JSON manifests valid")
+              data = json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+              if f == "server.json":
+                  assert len(data["description"]) <= 100, f"server.json description exceeds 100 chars ({len(data['description'])})"
+              if f == ".claude-plugin/plugin.json":
+                  assert "version" not in data, ".claude-plugin/plugin.json must omit static 'version' so Claude Code tracks main commit SHA"
+              if f == ".claude-plugin/marketplace.json":
+                  for p in data.get("plugins", []):
+                      assert "version" not in p, f"marketplace entry {p.get('name')} must omit static 'version' so Claude Code tracks main commit SHA"
+          print(f"OK: {len(files)} JSON manifests valid + Claude Code auto-sync verified")
           PY
 
       - name: Smoke-test Python MCP server (stdio)

@@ -1,6 +1,6 @@
 {
   "name": "market-pilot",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Open-source AI marketing skills & zero-dependency MCP server for Claude Code, ChatGPT, Codex, Gemini, Cursor & AI agents — 30 modular skills + 13 tools for SEO, GEO, copywriting, CRO, Google/Meta ads, email, local SEO, Shopify/Amazon & B2B growth.",
   "license": "MIT",
   "type": "module",

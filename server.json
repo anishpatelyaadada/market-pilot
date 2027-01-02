@@ -12,14 +12,16 @@
     {
       "src": "https://raw.githubusercontent.com/anishpatelyaadada/market-pilot/main/docs/assets/icon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
-  "version": "2.1.0",
+  "version": "2.1.1",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/anishpatelyaadada/market-pilot:2.1.0",
+      "identifier": "ghcr.io/anishpatelyaadada/market-pilot:2.1.1",
       "transport": {
         "type": "stdio"
       }

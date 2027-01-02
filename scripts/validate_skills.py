@@ -210,14 +210,20 @@ def main() -> int:
     print(f"OK: Validated {len(skill_dirs)} skills + root SKILL.md with 0 errors.")
 
     if args.write_manifest:
+        pkg_path = ROOT / "package.json"
+        version = "2.1.1"
+        if pkg_path.is_file():
+            pkg_ver = json.loads(pkg_path.read_text(encoding="utf-8")).get("version")
+            if isinstance(pkg_ver, str) and pkg_ver.strip():
+                version = pkg_ver.strip()
         manifest = {
             "source": "anishpatelyaadada/market-pilot",
-            "version": "2.1.0",
+            "version": version,
             "total_skills": len(manifest_skills),
             "skills": manifest_skills,
         }
         MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {MANIFEST_PATH.relative_to(ROOT)} ({len(manifest_skills)} skills).")
+        print(f"Wrote {MANIFEST_PATH.relative_to(ROOT)} ({len(manifest_skills)} skills, v{version}).")
 
     return 0
 
