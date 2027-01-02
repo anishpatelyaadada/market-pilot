@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
 SERVER_INFO = {"name": "market-pilot", "version": "2.1.0"}
 PROTOCOL_VERSION = "2024-11-05"
+MAX_BODY_BYTES = 1_048_576  # 1 MiB cap to prevent memory exhaustion DoS
+SUBPROCESS_TIMEOUT_SEC = 15
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from validate_skills import parse_frontmatter  # noqa: E402
@@ -53,13 +55,19 @@ def discover_skills() -> dict[str, dict[str, Any]]:
 
 
 def run_py_script(rel_script: str, cli_args: list[str]) -> tuple[int, str]:
-    script_path = ROOT / rel_script
-    proc = subprocess.run(
-        [sys.executable, str(script_path), *cli_args],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    script_path = (ROOT / rel_script).resolve()
+    if ROOT not in script_path.parents:
+        return 1, "Invalid script path"
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script_path), *cli_args],
+            capture_output=True,
+            text=True,
+            timeout=SUBPROCESS_TIMEOUT_SEC,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return 1, f"Script execution timed out after {SUBPROCESS_TIMEOUT_SEC}s"
     out = proc.stdout.strip() or proc.stderr.strip()
     return proc.returncode, out
 
@@ -607,6 +615,8 @@ def serve_http(skills: dict[str, dict[str, Any]], host: str, port: int) -> None:
             data = json.dumps(body).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-store")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Session-Id")
@@ -639,8 +649,15 @@ def serve_http(skills: dict[str, dict[str, Any]], host: str, port: int) -> None:
             if self.path not in ("/mcp", "/"):
                 self._send_json(404, {"error": "Use POST /mcp"})
                 return
-            length = int(self.headers.get("Content-Length", "0"))
-            raw = self.rfile.read(length).decode("utf-8")
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send_json(400, {"error": "Invalid Content-Length header"})
+                return
+            if length < 0 or length > MAX_BODY_BYTES:
+                self._send_json(413, {"error": f"Payload exceeds {MAX_BODY_BYTES} byte limit"})
+                return
+            raw = self.rfile.read(length).decode("utf-8", errors="replace")
             try:
                 req = json.loads(raw)
             except json.JSONDecodeError:

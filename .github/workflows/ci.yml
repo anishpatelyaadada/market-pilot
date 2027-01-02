@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v7
         with:
@@ -23,8 +25,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Validate all 24 mp-* skills and links
+      - name: Validate all 30 mp-* skills and links
         run: python3 scripts/validate_skills.py
+
+      - name: Run automated security & supply-chain audit
+        run: python3 scripts/security_audit.py
 
       - name: Validate JSON manifests (including server.json)
         run: |

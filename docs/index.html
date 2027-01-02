@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none';" />
   <title>MarketPilot — 30 AI Marketing Skills + MCP Server for Any Business</title>
   <meta name="description" content="30 open-source AI marketing skills (mp-*) + zero-dependency MCP servers & Python tools for any business—from mom-and-pop shops to e-commerce brands, B2B teams, and enterprise firms." />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
@@ -271,6 +272,24 @@
     let allSkills = [];
     let currentFilter = "all";
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(raw) {
+      try {
+        const u = new URL(String(raw ?? ""));
+        return ["https:", "http:", "cursor:"].includes(u.protocol) ? u.href : "#";
+      } catch {
+        return "#";
+      }
+    }
+
     function copyText(text) {
       navigator.clipboard.writeText(text).then(() => {
         const t = document.getElementById("toast");
@@ -283,15 +302,15 @@
       const tabs = document.getElementById("platformTabs");
       const panel = document.getElementById("platformPanel");
       tabs.innerHTML = PLATFORMS.map(p =>
-        `<button class="tab ${p.id === activeId ? "active" : ""}" onclick="renderPlatforms('${p.id}')">${p.label}</button>`
+        `<button class="tab ${p.id === activeId ? "active" : ""}" data-tab="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
       ).join("");
       const sel = PLATFORMS.find(p => p.id === activeId) || PLATFORMS[0];
       panel.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <span style="color:var(--muted);font-size:14px;">${sel.note}</span>
-          <button class="mini" onclick="copyText(${JSON.stringify(sel.code)})">Copy Commands</button>
+          <span style="color:var(--muted);font-size:14px;">${escapeHtml(sel.note)}</span>
+          <button class="mini" data-copy="${escapeHtml(sel.code)}">Copy Commands</button>
         </div>
-        <pre><code>${sel.code.replace(/</g, "&lt;")}</code></pre>
+        <pre><code>${escapeHtml(sel.code)}</code></pre>
       `;
     }
 
@@ -314,23 +333,35 @@
         <article class="card">
           <div>
             <div class="card-top">
-              <span class="slug">/${s.name}</span>
+              <span class="slug">/${escapeHtml(s.name)}</span>
               <div class="tags">
-                <span class="tag ${s.vertical}">${s.vertical}</span>
+                <span class="tag ${escapeHtml(s.vertical)}">${escapeHtml(s.vertical)}</span>
                 ${s.scripts.length ? '<span class="tag py">🐍 Python</span>' : ''}
               </div>
             </div>
-            <h3><a href="${s.githubUrl}" target="_blank" rel="noopener">${s.title}</a></h3>
-            <p>${s.description}</p>
+            <h3><a href="${escapeHtml(safeUrl(s.githubUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a></h3>
+            <p>${escapeHtml(s.description)}</p>
           </div>
           <div class="card-actions">
-            <button class="mini" onclick='copyText(${JSON.stringify(s.samplePrompt)})'>Copy Prompt</button>
-            <button class="mini" onclick='copyText(${JSON.stringify(s.cliInstall)})'>Copy CLI</button>
-            <a class="mini" href="${s.zipUrl}">⬇ .zip</a>
+            <button class="mini" data-copy="${escapeHtml(s.samplePrompt)}">Copy Prompt</button>
+            <button class="mini" data-copy="${escapeHtml(s.cliInstall)}">Copy CLI</button>
+            <a class="mini" href="${escapeHtml(safeUrl(s.zipUrl))}" rel="noopener noreferrer">⬇ .zip</a>
           </div>
         </article>
       `).join("");
     }
+
+    document.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) {
+        renderPlatforms(tabBtn.dataset.tab);
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+      }
+    });
 
     document.getElementById("searchInput").addEventListener("input", renderSkills);
     document.getElementById("filterChips").addEventListener("click", (e) => {

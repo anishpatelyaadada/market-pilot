@@ -5,16 +5,21 @@ LABEL org.opencontainers.image.description="MarketPilot — 30 universal AI mark
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL io.modelcontextprotocol.server.name="io.github.anishpatelyaadada/market-pilot"
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Pull latest Alpine OS security patches and create unprivileged runtime user
+RUN apk upgrade --no-cache && adduser -D -H appuser
+
 WORKDIR /app
 
-COPY mcp ./mcp
-COPY scripts ./scripts
-COPY skills ./skills
-COPY references ./references
-COPY assets ./assets
-COPY SKILL.md skills-manifest.json LICENSE README.md ./
+COPY --chown=appuser:appuser mcp ./mcp
+COPY --chown=appuser:appuser scripts ./scripts
+COPY --chown=appuser:appuser skills ./skills
+COPY --chown=appuser:appuser references ./references
+COPY --chown=appuser:appuser assets ./assets
+COPY --chown=appuser:appuser SKILL.md skills-manifest.json LICENSE README.md ./
 
-RUN adduser -D -H appuser
 USER appuser
 
 EXPOSE 8787
