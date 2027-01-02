@@ -1,26 +1,32 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "market-pilot",
-  "description": "30 modular AI marketing skills + zero-dependency MCP servers and Python tools for any business—from mom-and-pop shops to e-commerce brands, B2B teams, and enterprise firms.",
+  "description": "Open-source AI marketing skills & zero-dependency MCP server for Claude Code, ChatGPT, Codex, Gemini & Cursor — 30 skills + 13 tools for SEO, GEO, copywriting, CRO, ads, email, local SEO, Shopify/Amazon & B2B growth.",
   "version": "2.1.0",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
   },
-  "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+  "homepage": "https://anishpatelyaadada.github.io/market-pilot/",
   "repository": "https://github.com/anishpatelyaadada/market-pilot",
   "license": "MIT",
   "keywords": [
     "marketing",
-    "business",
-    "small-business",
-    "enterprise",
-    "b2b",
-    "local-business",
-    "ecommerce",
+    "marketing-skills",
+    "agent-skills",
+    "claude-skills",
+    "mcp",
+    "mcp-server",
+    "seo",
+    "local-seo",
     "geo",
     "copywriting",
-    "agent-skills",
-    "mcp"
+    "cro",
+    "email-marketing",
+    "ecommerce",
+    "shopify",
+    "small-business",
+    "b2b",
+    "enterprise"
   ]
 }

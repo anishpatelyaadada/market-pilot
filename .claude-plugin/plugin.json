@@ -1,24 +1,33 @@
 {
   "name": "market-pilot",
-  "description": "30 modular AI marketing skills + zero-dependency MCP servers and Python tools for any business—from mom-and-pop shops to enterprise firms.",
+  "description": "Open-source AI marketing skills & zero-dependency MCP server for Claude Code — 30 modular skills (mp-*) + 13 tools for SEO, GEO, copywriting, CRO, Google/Meta ads, email, local SEO, Shopify/Amazon & B2B growth.",
   "version": "2.1.0",
   "author": {
     "name": "Anish Patel",
     "url": "https://github.com/anishpatelyaadada"
   },
-  "homepage": "https://github.com/anishpatelyaadada/market-pilot",
+  "homepage": "https://anishpatelyaadada.github.io/market-pilot/",
   "repository": "https://github.com/anishpatelyaadada/market-pilot",
   "license": "MIT",
   "keywords": [
     "market-pilot",
     "marketing",
-    "small-business",
-    "enterprise",
-    "b2b",
-    "local-business",
-    "ecommerce",
-    "geo",
+    "marketing-skills",
+    "claude-code",
+    "claude-skills",
     "agent-skills",
-    "mcp"
+    "mcp",
+    "mcp-server",
+    "seo",
+    "local-seo",
+    "geo",
+    "copywriting",
+    "cro",
+    "email-marketing",
+    "ecommerce",
+    "shopify",
+    "small-business",
+    "b2b",
+    "enterprise"
   ]
 }
