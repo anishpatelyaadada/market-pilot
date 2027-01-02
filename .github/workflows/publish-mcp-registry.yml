@@ -26,16 +26,26 @@ jobs:
       MCP_PUBLISHER_VERSION: v1.8.9
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Download mcp-publisher
+      - name: Install Sigstore Cosign
+        uses: sigstore/cosign-installer@v4
+
+      - name: Download and verify mcp-publisher with Cosign
         run: |
           set -euo pipefail
           archive="mcp-publisher_linux_amd64.tar.gz"
-          curl --fail --location --silent --show-error \
-            --output "$archive" \
-            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/${archive}"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
           tar xzf "$archive" mcp-publisher
-          rm -f "$archive"
+          rm -f "$archive" "$archive.sigstore.json"
 
       - name: Authenticate with GitHub OIDC
         run: ./mcp-publisher login github-oidc

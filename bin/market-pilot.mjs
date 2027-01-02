@@ -337,6 +337,9 @@ function calcB2bFunnel({ spend, leads, acv, mql_rate_pct = 30, close_rate_pct = 
 function buildUtm({ url, source, medium, campaign, content = "", term = "" }) {
   const norm = (v) => String(v).trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/-{2,}/g, "-").replace(/^-|-$/g, "");
   const u = new URL(url);
+  if (u.protocol !== "http:" && u.protocol !== "https:") {
+    throw new Error(`Invalid URL protocol (must be http: or https:): ${u.protocol}`);
+  }
   u.searchParams.set("utm_source", norm(source));
   u.searchParams.set("utm_medium", norm(medium));
   u.searchParams.set("utm_campaign", norm(campaign));
